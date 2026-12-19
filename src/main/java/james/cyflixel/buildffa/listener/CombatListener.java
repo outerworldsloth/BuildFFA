@@ -55,6 +55,22 @@ public final class CombatListener implements Listener {
         }
     }
 
+    /** No player-versus-player damage in or into the protected waiting area, whatever the kit state. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onAreaPvp(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player)) {
+            return;
+        }
+        Player attacker = attackerOf(event.getDamager());
+        Arena arena = plugin.arenas().current();
+        if (attacker == null || arena == null) {
+            return;
+        }
+        if (arena.isInWaitingArea(event.getEntity().getLocation()) || arena.isInWaitingArea(attacker.getLocation())) {
+            event.setCancelled(true);
+        }
+    }
+
     /** Records the hit only once every other plugin has had its say, so cancelled hits never count. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
@@ -77,6 +93,8 @@ public final class CombatListener implements Listener {
 
         if (!plugin.buildMode().isBuilder(victim)) {
             plugin.combat().handleDeath(victim);
+            // Previous life is over: no waiting flag, no protection, no kit items carried over.
+            plugin.game().onDeath(victim);
         }
         Bukkit.getScheduler().runTaskLater(plugin, new Runnable() {
             @Override
@@ -88,19 +106,24 @@ public final class CombatListener implements Listener {
         }, 2L);
     }
 
-    @EventHandler
+    /**
+     * The one and only place that decides where a dead player reappears: the
+     * configured main spawn. HIGHEST so that plugins that only set a default
+     * respawn point at lower priorities cannot win. GameService never teleports
+     * after this, so nothing can move the player to the waiting platform.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onRespawn(PlayerRespawnEvent event) {
         final Player player = event.getPlayer();
-        Location spawn = plugin.arenas().randomSpawn();
+        Location spawn = plugin.arenas().respawnLocation();
         if (spawn != null) {
             event.setRespawnLocation(spawn);
         }
+        plugin.game().beginRespawn(player);
         Bukkit.getScheduler().runTask(plugin, new Runnable() {
             @Override
             public void run() {
-                if (player.isOnline()) {
-                    plugin.game().enter(player, false);
-                }
+                plugin.game().finishRespawn(player);
             }
         });
     }
@@ -122,6 +145,11 @@ public final class CombatListener implements Listener {
             }
             // Never apply the arena void-kill rule while the player is staged
             // on the launch platform. Once released, normal void handling resumes.
+            // Only if the heights are misconfigured (release at or below the void
+            // line) can a waiting player get this far down; bring them back.
+            if (plugin.game().isWaitingForJump(player) && to.getY() < arena.voidY() && !player.isDead()) {
+                plugin.game().rescueWaiting(player);
+            }
             return;
         }
         if (to.getY() >= arena.voidY()) return;

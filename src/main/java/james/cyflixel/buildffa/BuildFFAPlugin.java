@@ -2,6 +2,8 @@ package james.cyflixel.buildffa;
 
 import james.cyflixel.buildffa.arena.ArenaManager;
 import james.cyflixel.buildffa.arena.MapImporter;
+import james.cyflixel.buildffa.arena.SelectionManager;
+import james.cyflixel.buildffa.listener.SelectionListener;
 import james.cyflixel.buildffa.gui.PromptManager;
 import james.cyflixel.buildffa.build.BlockTracker;
 import james.cyflixel.buildffa.build.BuildModeManager;
@@ -64,6 +66,7 @@ public final class BuildFFAPlugin extends JavaPlugin {
     private LeaderboardService leaderboards;
     private ArenaManager arenas;
     private final MapImporter importer = new MapImporter(this);
+    private final SelectionManager selection = new SelectionManager();
     private final PromptManager prompts = new PromptManager(this);
     private BlockTracker blocks;
     private BuildModeManager buildMode;
@@ -184,6 +187,7 @@ public final class BuildFFAPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new CombatListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(prompts, this);
+        Bukkit.getPluginManager().registerEvents(new SelectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new GuiListener(), this);
         Bukkit.getPluginManager().registerEvents(new UnknownCommandListener(this), this);
     }
@@ -238,6 +242,8 @@ public final class BuildFFAPlugin extends JavaPlugin {
     }
 
     public MapImporter importer() { return importer; }
+
+    public SelectionManager selection() { return selection; }
 
     public PromptManager prompts() { return prompts; }
 

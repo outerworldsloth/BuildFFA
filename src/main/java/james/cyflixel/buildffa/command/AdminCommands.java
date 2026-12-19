@@ -74,6 +74,22 @@ public final class AdminCommands {
             m.send(ctx.sender(), "admin.blocks-cleared", "count", String.valueOf(count));
         }));
 
+        root.add(CommandNode.leaf("wand", "", "Get the selection wand (left click = pos1, right click = pos2)", ctx -> {
+            ctx.player().getInventory().addItem(james.cyflixel.buildffa.arena.SelectionManager.wand());
+            plugin.messages().send(ctx.sender(), "selection.wand-given");
+        }));
+        root.add(CommandNode.leaf("pos1", "", "Set selection position 1 to your block", ctx -> {
+            Player p = ctx.player();
+            plugin.selection().setFirst(p.getUniqueId(), p.getLocation());
+            plugin.messages().send(ctx.sender(), "selection.pos1", "pos", p.getLocation().getBlockX() + ", "
+                    + p.getLocation().getBlockY() + ", " + p.getLocation().getBlockZ());
+        }));
+        root.add(CommandNode.leaf("pos2", "", "Set selection position 2 to your block", ctx -> {
+            Player p = ctx.player();
+            plugin.selection().setSecond(p.getUniqueId(), p.getLocation());
+            plugin.messages().send(ctx.sender(), "selection.pos2", "pos", p.getLocation().getBlockX() + ", "
+                    + p.getLocation().getBlockY() + ", " + p.getLocation().getBlockZ());
+        }));
         root.add(CommandNode.leaf("menu", "", "Open the admin menu", ctx -> {
             new james.cyflixel.buildffa.gui.AdminMenu(plugin, ctx.player()).open();
         }));
@@ -130,6 +146,18 @@ public final class AdminCommands {
                     "icon", arena.icon().name())) {
                 ctx.sender().sendMessage(line);
             }
+            int[] area = arena.platformBounds();
+            String mainSpawn = arena.spawns().isEmpty() ? "not set" : describe(arena.spawns());
+            String areaText = area == null ? "not set" : area[0] + ", " + area[1] + ", " + area[2]
+                    + "  ->  " + area[3] + ", " + area[4] + ", " + area[5];
+            String platform = arena.launchPlatform() == null ? "automatic" : coords(arena.launchPlatform());
+            String release = arena.releaseY() < 0 ? "not set" : String.valueOf(arena.releaseY());
+            for (String line : m.getList("arena.info-extra", "id", arena.id(), "spawn", mainSpawn,
+                    "area", areaText, "platform", platform, "release", release,
+                    "void", String.valueOf(arena.voidY()))) {
+                ctx.sender().sendMessage(line);
+            }
+            sendWarnings(m, ctx.sender(), arena);
         }).completer(Completers.first(ids)));
 
         group.add(CommandNode.leaf("addspawn", "<id>", "Add a spawn point at your position", ctx -> {
@@ -156,7 +184,7 @@ public final class AdminCommands {
             m.send(ctx.sender(), "arena.spawns-cleared", "arena", arena.id());
         }).completer(Completers.first(ids)));
 
-        group.add(CommandNode.leaf("setspawn", "<id>", "Set the spawn of a map to your position", ctx -> {
+        group.add(CommandNode.leaf("setspawn", "<id>", "Set the main spawn (where players respawn after dying) to your position", ctx -> {
             ctx.require(1);
             Player player = ctx.player();
             Arena arena = ctx.arena(0);
@@ -170,14 +198,16 @@ public final class AdminCommands {
             }
             arenas.save();
             m.send(ctx.sender(), "arena.spawn-set", "arena", arena.id());
+            sendWarnings(m, ctx.sender(), arena);
         }).completer(Completers.first(ids)));
 
-        group.add(CommandNode.leaf("setvoid", "<id> [y]", "Set the height below which players die", ctx -> {
+        group.add(CommandNode.leaf("setvoid", "<id> [y]", "Set the void kill height: players below this Y die", ctx -> {
             ctx.require(1);
             Arena arena = ctx.arena(0);
             arena.setVoidY(ctx.size() > 1 ? ctx.integer(1) : ctx.player().getLocation().getBlockY());
             arenas.save();
             m.send(ctx.sender(), "arena.void-set", "arena", arena.id(), "y", String.valueOf(arena.voidY()));
+            sendWarnings(m, ctx.sender(), arena);
         }).completer(Completers.first(ids)));
 
         group.add(CommandNode.leaf("setheight", "<id> [y]", "Set the highest block players may build at", ctx -> {
@@ -186,6 +216,62 @@ public final class AdminCommands {
             arena.setMaxBuildY(ctx.size() > 1 ? ctx.integer(1) : ctx.player().getLocation().getBlockY());
             arenas.save();
             m.send(ctx.sender(), "arena.height-set", "arena", arena.id(), "y", String.valueOf(arena.maxBuildY()));
+        }).completer(Completers.first(ids)));
+
+        group.add(CommandNode.leaf("setplatform", "<id>", "Set the standing height and direction inside the waiting area to your position", ctx -> {
+            ctx.require(1);
+            Player player = ctx.player();
+            Arena arena = ctx.arena(0);
+            if (!player.getWorld().getName().equals(arena.worldName())) {
+                throw new CommandException(m.get("arena.wrong-world", "world", arena.worldName()));
+            }
+            arena.setLaunchPlatform(SpawnPoint.of(player.getLocation()));
+            arenas.save();
+            m.send(ctx.sender(), "arena.platform-set", "arena", arena.id());
+        }).completer(Completers.first(ids)));
+
+        group.add(CommandNode.leaf("setrelease", "<id> [y]", "Set the kit release height: waiting players get their kit when they fall below this Y", ctx -> {
+            ctx.require(1);
+            Arena arena = ctx.arena(0);
+            arena.setReleaseY(ctx.size() > 1 ? ctx.integer(1) : ctx.player().getLocation().getBlockY());
+            arenas.save();
+            m.send(ctx.sender(), "arena.release-set", "arena", arena.id(), "y", String.valueOf(arena.releaseY()));
+            sendWarnings(m, ctx.sender(), arena);
+        }).completer(Completers.first(ids)));
+
+        group.add(CommandNode.leaf("setarea", "<id> [pos1|pos2|save|clear]", "Save your wand selection as the protected waiting area (no kit, no PvP, no building)", ctx -> {
+            ctx.require(1);
+            Arena arena = ctx.arena(0);
+            String mode = ctx.size() > 1 ? ctx.arg(1).toLowerCase(Locale.ROOT) : "save";
+            Player player = ctx.player();
+            if (mode.equals("clear")) {
+                arena.clearPlatformBounds();
+                arenas.save();
+                m.send(ctx.sender(), "arena.area-cleared", "arena", arena.id());
+                return;
+            }
+            if (mode.equals("pos1") || mode.equals("pos2")) {
+                if (mode.equals("pos1")) {
+                    plugin.selection().setFirst(player.getUniqueId(), player.getLocation());
+                } else {
+                    plugin.selection().setSecond(player.getUniqueId(), player.getLocation());
+                }
+                m.send(ctx.sender(), "selection." + mode, "pos", player.getLocation().getBlockX() + ", "
+                        + player.getLocation().getBlockY() + ", " + player.getLocation().getBlockZ());
+                return;
+            }
+            if (!mode.equals("save")) {
+                throw new CommandException("Use pos1, pos2, save or clear.");
+            }
+            String problem = plugin.selection().saveArea(player, arena);
+            if (problem != null) {
+                throw new CommandException(m.get(problem, "world", arena.worldName()));
+            }
+            arenas.save();
+            m.send(ctx.sender(), "arena.area-set", "arena", arena.id());
+            if (arena.releaseY() < 0) {
+                ctx.sender().sendMessage("\u00a7eNow set the kit height: /buildffa arena setrelease " + arena.id() + " [y]");
+            }
         }).completer(Completers.first(ids)));
 
         group.add(CommandNode.leaf("rename", "<id> <name...>", "Change the name of a map", ctx -> {
@@ -224,6 +310,25 @@ public final class AdminCommands {
         }).completer(Completers.first(ids)));
 
         return group;
+    }
+
+    private static void sendWarnings(Messages m, org.bukkit.command.CommandSender to, Arena arena) {
+        for (String key : arena.warningKeys()) {
+            m.send(to, key, "arena", arena.id(), "release", String.valueOf(arena.releaseY()),
+                    "void", String.valueOf(arena.voidY()));
+        }
+    }
+
+    private static String describe(List<SpawnPoint> points) {
+        StringBuilder out = new StringBuilder(coords(points.get(0)));
+        if (points.size() > 1) {
+            out.append(" (+").append(points.size() - 1).append(" more)");
+        }
+        return out.toString();
+    }
+
+    private static String coords(SpawnPoint p) {
+        return String.format(Locale.US, "%.1f, %.1f, %.1f", p.x(), p.y(), p.z());
     }
 
     // ---- map rotation ---------------------------------------------------

@@ -37,6 +37,13 @@ admin:
     - "&7Temporary blocks: &f{blocks} &7| Kits: &f{kits}"
     - "&7Event: &f{event}"
 
+selection:
+  wand-given: "{prefix}&aYou got the selection wand. &7Left click = pos1, right click = pos2."
+  pos1: "{prefix}&dPosition 1 set to &f{pos}&d."
+  pos2: "{prefix}&dPosition 2 set to &f{pos}&d."
+  incomplete: "{prefix}&cSelect both corners first (wand or /buildffa pos1 and pos2)."
+  wrong-world: "{prefix}&cYour selection must be inside world '&e{world}&c'."
+
 arena:
   invalid-id: "{prefix}&cArena ids may only contain a-z, 0-9, '-' and '_' (max 24 characters)."
   exists: "{prefix}&cAn arena called '&e{arena}&c' already exists."
@@ -51,10 +58,14 @@ arena:
   now-active: "{prefix}&aArena &e{arena}&a is now the active map."
   spawn-added: "{prefix}&aAdded a spawn to &e{arena}&a. It now has &e{count}&a."
   spawns-cleared: "{prefix}&aRemoved every spawn of &e{arena}&a."
-  void-set: "{prefix}&aPlayers below Y &e{y}&a now die in &e{arena}&a."
+  void-set: "{prefix}&aVoid kill height of &e{arena}&a is now Y &e{y}&a: players below it die."
   height-set: "{prefix}&aBuilding in &e{arena}&a is now limited to Y &e{y}&a."
   name-set: "&aMap &e{arena}&a is now called {name}&a."
-  spawn-set: "&aSpawn of &e{arena}&a saved at your position."
+  platform-set: "{prefix}&aStanding height and direction in the waiting area of &e{arena}&a saved at your position."
+  release-set: "{prefix}&aWaiting players get their kit when they fall below Y &e{y}&a in &e{arena}&a."
+  area-set: "{prefix}&aProtected waiting area of &e{arena}&a saved. New players spawn inside it with no items and no PvP."
+  area-cleared: "{prefix}&aProtected spawn area of &e{arena}&a removed."
+  spawn-set: "&aMain spawn of &e{arena}&a saved at your position. Players respawn here after dying."
   rename-prompt: "&eType the new name for &6{arena}&e in chat. Type &ccancel&e to stop."
   cancelled: "&7Cancelled."
   icon-set: "{prefix}&aIcon of &e{arena}&a set to &e{icon}&a."
@@ -65,6 +76,13 @@ arena:
     - "&7World: &f{world} &7| Spawns: &f{spawns}"
     - "&7Void at Y &f{void} &7| Build limit Y &f{height}"
     - "&7Icon: &f{icon}"
+  info-extra:
+    - "&7Main spawn (death respawn): &f{spawn}"
+    - "&7Waiting area (pos1 -> pos2): &f{area}"
+    - "&7Waiting standing point: &f{platform}"
+    - "&7Kit release below Y: &f{release} &7| Void kill below Y: &f{void}"
+  warn-release-below-void: "{prefix}&cWarning: the kit release height ({release}) is not above the void kill height ({void}). Waiting players could never be released."
+  warn-spawn-below-release: "{prefix}&cWarning: a main spawn of &e{arena}&c is at or below the kit release height ({release}). Players respawning there will wait without a kit until they fall below it again, which is impossible from there."
 
 map:
   cannot-vote: "{prefix}&cThere is no other playable arena to vote for."

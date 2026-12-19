@@ -2,6 +2,7 @@ package james.cyflixel.buildffa.gui;
 
 import james.cyflixel.buildffa.BuildFFAPlugin;
 import james.cyflixel.buildffa.arena.Arena;
+import james.cyflixel.buildffa.arena.SelectionManager;
 import james.cyflixel.buildffa.arena.SpawnPoint;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -21,7 +22,8 @@ public final class ArenaMenu extends Gui {
 
     @Override
     protected void render() {
-        set(10, AdminMenu.item(Material.COMPASS, "&aSet spawn here",
+        set(10, AdminMenu.item(Material.COMPASS, "&aSet main spawn here",
+                "&7Players respawn here after dying",
                 "&7Spawns: &f" + arena.spawns().size(),
                 "&eLeft click: &7spawn = your position",
                 "&eRight click: &7add another spawn"), e -> {
@@ -125,6 +127,70 @@ public final class ArenaMenu extends Gui {
             plugin.arenas().save();
             plugin.messages().send(viewer, "arena.height-set", "arena", arena.id(), "y", String.valueOf(arena.maxBuildY()));
             refresh();
+        });
+        set(22, AdminMenu.item(Material.LADDER, "&eKit release height: &f" + (arena.releaseY() < 0 ? "not set" : String.valueOf(arena.releaseY())),
+                "&7Players get their kit when they fall below this Y",
+                "&eLeft click: &7use your current Y", "&eRight click: &7turn off"), e -> {
+            if (e.getClick() == ClickType.RIGHT) {
+                arena.setReleaseY(-1);
+            } else if (inWorld()) {
+                arena.setReleaseY(viewer.getLocation().getBlockY());
+            } else {
+                return;
+            }
+            plugin.arenas().save();
+            success();
+            refresh();
+        });
+        set(23, AdminMenu.item(Material.WOOD_AXE, "&6Selection wand", "&7Left click a block: pos1", "&7Right click a block: pos2",
+                "&eClick to get the wand"), e -> {
+            viewer.getInventory().addItem(SelectionManager.wand());
+            plugin.messages().send(viewer, "selection.wand-given");
+            viewer.closeInventory();
+        });
+        set(24, AdminMenu.item(Material.BEACON, "&aSpawn area: &f" + (arena.platformBounds() == null ? "not set" : "saved"),
+                "&7Players spawn here with no items and are",
+                "&7protected until they fall below the release height.",
+                "&eLeft click: &7save your wand selection",
+                "&eRight click: &7remove the area"), e -> {
+            if (e.getClick() == ClickType.RIGHT) {
+                arena.clearPlatformBounds();
+                plugin.arenas().save();
+                plugin.messages().send(viewer, "arena.area-cleared", "arena", arena.id());
+            } else {
+                String problem = plugin.selection().saveArea(viewer, arena);
+                if (problem != null) {
+                    plugin.messages().send(viewer, problem, "world", arena.worldName());
+                    failure();
+                    return;
+                }
+                plugin.arenas().save();
+                plugin.messages().send(viewer, "arena.area-set", "arena", arena.id());
+            }
+            success();
+            refresh();
+        });
+        set(25, AdminMenu.item(Material.EYE_OF_ENDER, "&bSpawn height and direction: &f" + (arena.launchPlatform() == null ? "auto" : "set"),
+                "&7Optional: where in the area players stand and look",
+                "&eLeft click: &7use your position", "&eRight click: &7back to automatic"), e -> {
+            if (e.getClick() == ClickType.RIGHT) {
+                arena.setLaunchPlatform(null);
+            } else if (inWorld()) {
+                arena.setLaunchPlatform(SpawnPoint.of(viewer.getLocation()));
+            } else {
+                return;
+            }
+            plugin.arenas().save();
+            success();
+            refresh();
+        });
+        set(26, AdminMenu.item(Material.ENDER_PEARL, "&bTeleport to spawn area", "&7Test where players wait"), e -> {
+            Location target = arena.world() == null ? null : arena.jumpSpawn(arena.world());
+            if (target == null) {
+                failure();
+                return;
+            }
+            viewer.teleport(target);
         });
         set(31, AdminMenu.item(Material.ARROW, "&7Back"), e -> new MapsMenu(plugin, viewer).open());
         fillEmpty(15);

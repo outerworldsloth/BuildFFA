@@ -163,6 +163,11 @@ public final class ArenaManager {
         return current == null ? null : current.randomSpawn();
     }
 
+    /** Where a player returns after dying: the configured main spawn of the active arena. */
+    public Location respawnLocation() {
+        return current == null ? null : current.respawnLocation();
+    }
+
     private Arena firstPlayable() {
         for (Arena arena : arenas.values()) {
             if (arena.isPlayable()) {
