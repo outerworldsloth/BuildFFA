@@ -1,0 +1,217 @@
+# Timed BuildFFA events. Set enabled: false to disable an event.
+# Supported types: potion, double-coins, bounty.
+# Potion events accept any Spigot 1.8 PotionEffectType name for effect.
+events:
+  double-coins:
+    type: double-coins
+    display: "&6Double Coins"
+    description: "All coin rewards are doubled!"
+    duration-seconds: 90
+    multiplier: 2.0
+
+  triple-coins:
+    type: double-coins
+    display: "&eTriple Coins"
+    description: "Earn triple coins from kills and assists!"
+    duration-seconds: 60
+    multiplier: 3.0
+
+  low-gravity:
+    type: potion
+    display: "&bLow Gravity"
+    description: "Jump higher and take no fall damage!"
+    duration-seconds: 60
+    effect: JUMP
+    amplifier: 3
+    cancel-fall-damage: true
+
+  speed-frenzy:
+    type: potion
+    display: "&eSpeed Frenzy"
+    description: "Everyone moves faster!"
+    duration-seconds: 60
+    effect: SPEED
+    amplifier: 1
+
+  super-speed:
+    type: potion
+    display: "&eSuper Speed"
+    description: "Extreme movement speed for everyone!"
+    duration-seconds: 45
+    effect: SPEED
+    amplifier: 2
+
+  jump-mania:
+    type: potion
+    display: "&aJump Mania"
+    description: "Reach new heights with Jump Boost!"
+    duration-seconds: 60
+    effect: JUMP
+    amplifier: 2
+    cancel-fall-damage: true
+
+  haste-rush:
+    type: potion
+    display: "&6Haste Rush"
+    description: "Break and place blocks with haste!"
+    duration-seconds: 60
+    effect: FAST_DIGGING
+    amplifier: 1
+
+  strength-mode:
+    type: potion
+    display: "&cStrength Mode"
+    description: "Melee hits become much stronger!"
+    duration-seconds: 45
+    effect: INCREASE_DAMAGE
+    amplifier: 0
+
+  resistance:
+    type: potion
+    display: "&7Iron Body"
+    description: "Everyone receives damage resistance!"
+    duration-seconds: 60
+    effect: DAMAGE_RESISTANCE
+    amplifier: 0
+
+  regeneration:
+    type: potion
+    display: "&dRegeneration"
+    description: "Slowly regenerate health while fighting!"
+    duration-seconds: 45
+    effect: REGENERATION
+    amplifier: 0
+
+  fireproof:
+    type: potion
+    display: "&6Fireproof"
+    description: "Fire and lava will not burn you!"
+    duration-seconds: 60
+    effect: FIRE_RESISTANCE
+    amplifier: 0
+
+  water-breathing:
+    type: potion
+    display: "&bDeep Diver"
+    description: "Breathe underwater!"
+    duration-seconds: 60
+    effect: WATER_BREATHING
+    amplifier: 0
+
+  night-vision:
+    type: potion
+    display: "&9Night Vision"
+    description: "See clearly in every corner!"
+    duration-seconds: 60
+    effect: NIGHT_VISION
+    amplifier: 0
+
+  invisibility:
+    type: potion
+    display: "&8Invisible Rush"
+    description: "Everyone becomes invisible for a short time!"
+    duration-seconds: 35
+    effect: INVISIBILITY
+    amplifier: 0
+
+  absorption:
+    type: potion
+    display: "&eExtra Hearts"
+    description: "Gain temporary absorption hearts!"
+    duration-seconds: 60
+    effect: ABSORPTION
+    amplifier: 1
+
+  health-boost:
+    type: potion
+    display: "&cHealth Boost"
+    description: "Everyone gets extra maximum health!"
+    duration-seconds: 60
+    effect: HEALTH_BOOST
+    amplifier: 1
+
+  slowness:
+    type: potion
+    display: "&7Slow Motion"
+    description: "Movement speed is reduced for everyone!"
+    duration-seconds: 45
+    effect: SLOW
+    amplifier: 0
+
+  weakness:
+    type: potion
+    display: "&8Weakness"
+    description: "Melee damage is reduced for everyone!"
+    duration-seconds: 45
+    effect: WEAKNESS
+    amplifier: 0
+
+  poison-storm:
+    type: potion
+    display: "&2Poison Storm"
+    description: "A dangerous poison challenge begins!"
+    duration-seconds: 25
+    effect: POISON
+    amplifier: 0
+
+  wither-rush:
+    type: potion
+    display: "&8Wither Rush"
+    description: "Survive the wither effect while fighting!"
+    duration-seconds: 18
+    effect: WITHER
+    amplifier: 0
+
+  blindness:
+    type: potion
+    display: "&8Blackout"
+    description: "Visibility is limited for everyone!"
+    duration-seconds: 20
+    effect: BLINDNESS
+    amplifier: 0
+
+  confusion:
+    type: potion
+    display: "&5Confusion"
+    description: "The world gets disorienting!"
+    duration-seconds: 30
+    effect: CONFUSION
+    amplifier: 0
+
+  hunger:
+    type: potion
+    display: "&6Hunger Games"
+    description: "Keep moving while hunger drains!"
+    duration-seconds: 40
+    effect: HUNGER
+    amplifier: 0
+
+  mining-fatigue:
+    type: potion
+    display: "&7Heavy Hands"
+    description: "Mining fatigue slows block work!"
+    duration-seconds: 45
+    effect: SLOW_DIGGING
+    amplifier: 0
+
+  saturation:
+    type: potion
+    display: "&aSaturation"
+    description: "Keep your hunger topped up!"
+    duration-seconds: 45
+    effect: SATURATION
+    amplifier: 0
+
+  bounty-hunt:
+    type: bounty
+    display: "&cBounty Hunt"
+    description: "Take down the marked player for a reward!"
+    duration-seconds: 120
+    bounty-coins: 100
+
+  mega-bounty:
+    type: bounty
+    display: "&4Mega Bounty"
+    description: "A huge reward is placed on one player!"
+    duration-seconds: 90
+    bounty-coins: 300

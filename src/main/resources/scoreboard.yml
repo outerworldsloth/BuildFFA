@@ -1,0 +1,30 @@
+# Sidebar. Lines may use colour codes, any %buildffa_*% placeholder and, when
+# PlaceholderAPI is installed, any other placeholder. At most 15 lines; each
+# line is cut to 32 visible characters.
+# Layout copied from the reference screenshot.
+
+enabled: true
+update-ticks: 10
+
+# The title cycles through these frames (one frame = static title).
+title-frame-ticks: 10
+title-frames:
+  - "&bBuildFFA"
+
+lines:
+  - "&fRank: %buildffa_rank%"
+  - ""
+  - "&fKills: &a%buildffa_kills%"
+  - "&fDeaths: &c%buildffa_deaths%"
+  - "&fK/D: &b%buildffa_kdr%"
+  - ""
+  - "&fCoins: &e%buildffa_coins%"
+  - ""
+  - "&fMap: &6%buildffa_arena_name%"
+  - ""
+  - "&eplay.cyflixel.net"
+
+# Text shown above the hotbar, refreshed every update.
+actionbar:
+  enabled: true
+  text: "&fKillstreak &8» &6%buildffa_killstreak% &8| &fNext arena in &8» &6%buildffa_next_map_in%s &8| &fKit &8» &6%buildffa_kit%"

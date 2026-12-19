@@ -1,0 +1,30 @@
+# Chat rank prefixes. Permission ranks are checked from highest priority to lowest.
+# You can create ranks in /buildffa menu or edit this file directly.
+# PlaceholderAPI / TAB placeholders: %buildffa_rank_prefix%, %buildffa_rank_name%, %buildffa_rank_format%
+ranks:
+  owner:
+    display: "&6Owner"
+    prefix: "&6[Owner] "
+    permission: "buildffa.rank.owner"
+    priority: 100
+  admin:
+    display: "&cAdmin"
+    prefix: "&c[Admin] "
+    permission: "buildffa.rank.admin"
+    priority: 90
+  moderator:
+    display: "&2Moderator"
+    prefix: "&2[Mod] "
+    permission: "buildffa.rank.moderator"
+    priority: 80
+  vip:
+    display: "&bVIP"
+    prefix: "&b[VIP] "
+    permission: "buildffa.rank.vip"
+    priority: 40
+  default:
+    display: "&7Player"
+    prefix: ""
+    permission: ""
+    priority: 0
+players: {}

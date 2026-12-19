@@ -1,0 +1,87 @@
+# BuildFFA configuration
+# Every value has a built-in default, so you can delete any line you do not
+# want to change. Run /buildffa reload after editing.
+
+storage:
+  # How often online players are written to the database. They are also saved
+  # when they leave and when the server stops.
+  autosave-seconds: 120
+
+leaderboard:
+  # How often the cached top lists are rebuilt.
+  refresh-seconds: 60
+  # Entries kept per list (1-50).
+  size: 10
+
+join:
+  # Send players to a spawn of the active arena when they join.
+  teleport-to-arena: true
+  # Hide the vanilla join and quit messages.
+  silent-join-quit: true
+
+build:
+  decay:
+    # Seconds until a block placed by a normal player disappears.
+    seconds: 8
+    # After this share of the time the block turns into the warning block.
+    # 0 or 100 disables the warning stage.
+    warning-percent: 60
+    # Material or MATERIAL:data. Red stained clay by default.
+    warning-block: "STAINED_CLAY:14"
+  # Refill the block stack after each placement so players never run out.
+  infinite-blocks: true
+  # Blocks cannot be placed this close to a spawn point.
+  spawn-radius: 5
+  # Allow players to break temporary blocks by hand (the map itself is always protected).
+  break-placed-blocks: true
+
+build-mode:
+  # Game mode used while build mode is on.
+  gamemode: CREATIVE
+  # Players in build mode cannot be hurt.
+  invulnerable: true
+
+combat:
+  # Invulnerable time after spawning. Attacking ends it early.
+  spawn-protection-seconds: 5
+  # A hit counts for the kill if it happened within this many seconds of the death.
+  last-damager-seconds: 12
+  # Players who dealt at least min-damage within the window get an assist.
+  assist-window-seconds: 15
+  assist-min-damage: 4.0
+  fall-damage: false
+
+rewards:
+  kill-coins: 10
+  assist-coins: 3
+  # Extra coins every N kills in a row (0 disables).
+  streak-bonus-every: 5
+  streak-bonus-coins: 5
+  # Streak lengths that are announced to everyone.
+  streak-milestones: [5, 10, 15, 20, 25, 30]
+  # Ending a streak of at least this length is announced.
+  shutdown-min-streak: 5
+  heal-on-kill: true
+
+rotation:
+  enabled: true
+  interval-minutes: 10
+  # RANDOM, ORDERED or VOTE
+  mode: VOTE
+  # In VOTE mode the vote opens this many seconds before the map changes.
+  vote-seconds: 30
+
+events:
+  enabled: true
+  # Time between random events. Individual events are defined in events.yml.
+  interval-minutes: 7
+  # Events only start automatically with at least this many players online.
+  min-players: 2
+
+# Sound names for Spigot 1.8 (org.bukkit.Sound). Use "none" to silence one.
+sounds:
+  kill: ORB_PICKUP
+  death: VILLAGER_HIT
+  success: LEVEL_UP
+  error: VILLAGER_NO
+  click: CLICK

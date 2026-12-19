@@ -1,0 +1,196 @@
+# Messages. Colour codes use &. {braces} are filled in by the plugin and can be moved around.
+# {prefix} is replaced with the prefix below. Set a message to "" to hide it.
+
+prefix: ""
+
+command:
+  # Shown to players without permission, identical to a command that does not exist.
+  unknown: "&fUnknown command. Type \"/help\" for help."
+  no-permission: "{prefix}&cYou do not have permission to do that."
+  players-only: "{prefix}&cThis command can only be used by a player."
+  usage: "{prefix}&cUsage: &e{usage}"
+  unknown-subcommand: "{prefix}&cUnknown subcommand '&e{input}&c'."
+  unknown-argument: "{prefix}&cUnknown {kind} '&e{input}&c'."
+  did-you-mean: "{prefix}&eDid you mean: &a{suggestions}&e?"
+  help-hint: "{prefix}&7Use &e{command} &7for a list of commands."
+  invalid-number: "{prefix}&c'&e{input}&c' is not a valid number."
+
+# Layout of the admin help list.
+help:
+  line: "&9----------------------------------------------------"
+  title: "&a/{scope} commands:"
+  entry: "&e{command} &b- {description}"
+  page: "&7Page &e{page}&7/&e{pages} &7- use &e{command} <page>"
+
+setup:
+  no-arena: "&eNo map is ready yet. Open &6/buildffa &eto import a map and set its spawn."
+
+admin:
+  reloaded: "{prefix}&aConfiguration reloaded."
+  saved: "{prefix}&aSaving player data and refreshing the leaderboards."
+  blocks-cleared: "{prefix}&aRemoved &e{count}&a temporary block(s)."
+  info:
+    - "&6BuildFFA &7v{version}"
+    - "&7Active arena: &f{arena} &7(of {arenas})"
+    - "&7Players: &f{players} &7| In build mode: &f{builders}"
+    - "&7Temporary blocks: &f{blocks} &7| Kits: &f{kits}"
+    - "&7Event: &f{event}"
+
+arena:
+  invalid-id: "{prefix}&cArena ids may only contain a-z, 0-9, '-' and '_' (max 24 characters)."
+  exists: "{prefix}&cAn arena called '&e{arena}&c' already exists."
+  created: "{prefix}&aCreated arena &e{arena}&a in world &e{world}&a. Stand where players should spawn and run &6/buildffa arena addspawn {arena}&a."
+  is-current: "{prefix}&c'&e{arena}&c' is the active arena. Switch to another map first."
+  deleted: "{prefix}&aDeleted arena &e{arena}&a."
+  none: "{prefix}&7There are no arenas yet."
+  state-active: "&a(active)"
+  state-unplayable: "&c(needs a spawn point or a loaded world)"
+  list-entry: "&e{id} &7- {name} &7(world &f{world}&7, &f{spawns}&7 spawns) {state}"
+  wrong-world: "{prefix}&cYou must be in world '&e{world}&c' to add a spawn for this arena."
+  now-active: "{prefix}&aArena &e{arena}&a is now the active map."
+  spawn-added: "{prefix}&aAdded a spawn to &e{arena}&a. It now has &e{count}&a."
+  spawns-cleared: "{prefix}&aRemoved every spawn of &e{arena}&a."
+  void-set: "{prefix}&aPlayers below Y &e{y}&a now die in &e{arena}&a."
+  height-set: "{prefix}&aBuilding in &e{arena}&a is now limited to Y &e{y}&a."
+  name-set: "{prefix}&aDisplay name of &e{arena}&a set to {name}&a."
+  icon-set: "{prefix}&aIcon of &e{arena}&a set to &e{icon}&a."
+  not-playable: "{prefix}&cArena '&e{arena}&c' is not playable: it needs a loaded world and at least one spawn."
+  info:
+    - "&6Arena &e{id}"
+    - "&7Name: &f{name}"
+    - "&7World: &f{world} &7| Spawns: &f{spawns}"
+    - "&7Void at Y &f{void} &7| Build limit Y &f{height}"
+    - "&7Icon: &f{icon}"
+
+map:
+  cannot-vote: "{prefix}&cThere is no other playable arena to vote for."
+  vote-cancelled: "{prefix}&aThe map vote was cancelled."
+  timer-set: "&aMap changing in &e{seconds} {unit}&a."
+
+rotation:
+  error: "&cMap change unavailable: {reason}"
+  countdown: "&7Map changing in &e{seconds} {unit}."
+  changed: "{prefix}&aNow playing &e{arena}&a!"
+  vote-header: "{prefix}&6Vote for the next map! &7Click an option or use &e/vote <map>&7."
+  vote-option: " &8» &e{arena} &7(click to vote)"
+  vote-hover: "&aClick to vote"
+
+vote:
+  none: "{prefix}&cThere is no map vote running right now."
+  cast: "{prefix}&aYou voted for &e{arena}&a."
+
+event:
+  started: "{prefix}&6&lEVENT: &e{event} &7- {description} &8(&7{time}s&8)"
+  ended: "{prefix}&7The event &e{event}&7 is over."
+  stopped: "{prefix}&7The event &e{event}&7 was stopped."
+  bounty-target: "{prefix}&c{player} &7has a bounty of &6{coins} coins&7 on their head!"
+  bounty-claimed: "{prefix}&a{player} &7collected the bounty on &c{victim}&7 and earned &6{coins} coins&7."
+  bounty-left: "{prefix}&c{player} &7left the game, the bounty is cancelled."
+  list-entry: "&e{id} &7- {name} &7({time}s)"
+  cannot-start: "{prefix}&cThe event '&e{event}&c' cannot start right now."
+  none-available: "{prefix}&cNo event is able to start right now."
+  not-running: "{prefix}&cNo event is running."
+
+build-mode:
+  enabled: "{prefix}&aBuild mode &lenabled&a. Your blocks are permanent."
+  disabled: "{prefix}&cBuild mode &ldisabled&c."
+  enabled-other: "{prefix}&aBuild mode enabled for &e{player}&a."
+  disabled-other: "{prefix}&cBuild mode disabled for &e{player}&c."
+
+build:
+  too-high: "{prefix}&cYou cannot build this high."
+  near-spawn: "{prefix}&cYou cannot build this close to a spawn."
+
+combat:
+  kill: "{prefix}&aYou killed &e{victim} &7(&6+{coins} coins&7, streak &e{streak}&7)"
+  killed-by: "{prefix}&cYou were killed by &e{killer}&c."
+  died: "{prefix}&cYou died."
+  assist: "{prefix}&7Assist on &e{victim} &7(&6+{coins} coins&7)"
+  streak-milestone: "{prefix}&6{player} &7is on a &e{streak} &7kill streak!"
+  streak-shutdown: "{prefix}&a{player} &7ended the &e{streak} &7kill streak of &c{victim}&7!"
+
+kit:
+  selected: "{prefix}&aSelected the {kit}&a kit. You will get it when you next respawn."
+  bought: "{prefix}&aYou bought the {kit}&a kit for &6{price} coins&a."
+  locked: "{prefix}&cThe {kit}&c kit is locked."
+
+shop:
+  bought: "{prefix}&aPurchased for &6{price} coins&a."
+  not-enough-coins: "{prefix}&cYou need &6{price} coins&c but only have &6{coins}&c."
+  inventory-full: "{prefix}&cYour inventory is full."
+  build-mode: "{prefix}&cYou cannot shop while in build mode."
+
+cosmetic:
+  bought: "{prefix}&aYou bought {cosmetic}&a for &6{price} coins&a."
+  locked: "{prefix}&c{cosmetic}&c is locked."
+  equipped: "{prefix}&aEquipped {cosmetic}&a."
+  unequipped: "{prefix}&7Unequipped {cosmetic}&7."
+  cleared: "{prefix}&7Removed your {type}&7."
+
+stats:
+  lines:
+    - "&8&m-------&r &6{player}'s stats &8&m-------"
+    - "&7Kills: &f{kills} &7| Deaths: &f{deaths} &7| Assists: &f{assists}"
+    - "&7K/D: &f{kdr} &7| Streak: &f{streak} &7(best &f{best}&7)"
+    - "&7Rating: &e{rating} &7| Rank: {rank}"
+    - "&7Coins: &6{coins} &7| Blocks placed: &f{blocks}"
+
+top:
+  header: "{prefix}&6Top players by &e{stat}&6:"
+  empty: "{prefix}&7Nobody is ranked yet."
+  entry: " &e#{position} &f{player} &7- &a{value}"
+
+data:
+  coins-now: "{prefix}&e{player}&a now has &6{coins} coins&a."
+  stat-set: "{prefix}&aSet &e{stat}&a of &e{player}&a to &e{value}&a."
+  stats-reset: "{prefix}&aReset the statistics of &e{player}&a."
+  kit-entry: "&e{id} &7- {name} &7({price} coins)"
+  kit-given: "{prefix}&aGave the {kit}&a kit to &e{player}&a."
+  kit-unlocked: "{prefix}&aUnlocked the {kit}&a kit for &e{player}&a."
+  kit-locked: "{prefix}&aLocked the {kit}&a kit for &e{player}&a."
+  cosmetic-entry: "&e{id} &7- {name} &7({type}, {price} coins)"
+  cosmetic-unlocked: "{prefix}&aUnlocked {cosmetic}&a for &e{player}&a."
+  cosmetic-locked: "{prefix}&aLocked {cosmetic}&a for &e{player}&a."
+
+placeholder:
+  build-mode-on: "&aON"
+  build-mode-off: "&7OFF"
+
+gui:
+  kit:
+    title: "&8Kits"
+    state-selected: "&aSelected"
+    state-unlocked: "&eClick to select"
+    state-buy: "&6Price: &e{price} coins &7- click to buy"
+    state-locked: "&cLocked - requires a rank"
+    edit-hint: "&7Right click to edit the layout"
+  editor:
+    title: "&8Layout: {kit}"
+    reset-name: "&cReset layout"
+    reset-lore: "&7Restore the default slots"
+    info-name: "&eHow it works"
+    info-lore:
+      - "&7Click an item to pick it up,"
+      - "&7then click another slot to swap."
+      - "&7Changes are saved instantly."
+    back: "&7Back to kits"
+    empty-hotbar: "&aEmpty hotbar slot"
+    empty-storage: "&7Empty slot"
+  shop:
+    price: "&7Price: &6{price} coins"
+    click-buy: "&eClick to buy"
+    cannot-afford: "&cYou cannot afford this"
+    balance: "&6Your coins: &e{coins}"
+  cosmetics:
+    title: "&8Cosmetics"
+    unequip: "&cRemove {type}"
+    type: "&7{type}"
+    state-equipped: "&aEquipped - click to remove"
+    state-unlocked: "&eClick to equip"
+    state-buy: "&6Price: &e{price} coins &7- click to buy"
+    state-locked: "&cLocked - requires a rank"
+  vote:
+    title: "&8Vote for the next map"
+    votes: "&7Votes: &e{votes}"
+    your-vote: "&aYour vote"
+    click: "&eClick to vote"

@@ -1,0 +1,57 @@
+# Coin shop. Each entry sells exactly one of:
+#   give:   an item added to the buyer's inventory (item format as in kits.yml)
+#   effect: a potion effect, "TYPE:amplifier:seconds" (lasts until the buyer dies)
+#   heal:   true to restore health and food
+# slot is the position in the menu, counted from 0.
+
+title: "&8Coin Shop"
+rows: 3
+
+items:
+  golden-apple:
+    slot: 10
+    price: 30
+    icon: { material: GOLDEN_APPLE, name: "&6Golden Apple" }
+    give: { material: GOLDEN_APPLE, amount: 1 }
+
+  ender-pearl:
+    slot: 11
+    price: 60
+    icon: { material: ENDER_PEARL, name: "&5Ender Pearl" }
+    give: { material: ENDER_PEARL, amount: 1 }
+
+  cobweb:
+    slot: 12
+    price: 25
+    icon: { material: WEB, name: "&fCobweb x3" }
+    give: { material: WEB, amount: 3 }
+
+  snowballs:
+    slot: 13
+    price: 20
+    icon: { material: SNOW_BALL, name: "&fSnowballs x8" }
+    give: { material: SNOW_BALL, amount: 8 }
+
+  speed-boost:
+    slot: 14
+    price: 40
+    icon: { material: SUGAR, name: "&bSpeed Boost", lore: ["&7Speed II for 45 seconds"] }
+    effect: "SPEED:1:45"
+
+  jump-boost:
+    slot: 15
+    price: 40
+    icon: { material: FEATHER, name: "&aJump Boost", lore: ["&7Jump Boost II for 45 seconds"] }
+    effect: "JUMP:1:45"
+
+  heal:
+    slot: 16
+    price: 20
+    icon: { material: SPECKLED_MELON, name: "&cFull Heal" }
+    heal: true
+
+  arrow-pack:
+    slot: 17
+    price: 35
+    icon: { material: ARROW, name: "&fArrow Pack", lore: ["&7Eight arrows for your bow."] }
+    give: { material: ARROW, amount: 8 }

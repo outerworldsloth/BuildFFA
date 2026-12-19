@@ -1,0 +1,478 @@
+# Kits
+#
+# Items are keyed by their inventory slot: 0-8 is the hotbar, 9-35 the storage rows.
+# Item format (shared with shop.yml and cosmetics.yml):
+#   material: IRON_SWORD        # NAME or NAME:data
+#   amount: 1
+#   name: "&bSword"
+#   lore: ["&7Some text"]
+#   enchants: { DAMAGE_ALL: 1 }
+#   unbreakable: true
+#   color: "255,0,0"            # leather armour only
+#
+# price: 0 and no permission  -> free for everybody
+# price: >0                   -> bought once with coins
+# permission: some.node       -> unlocked by the permission (set price: 0 to make it rank-only)
+# effects: ["TYPE:amplifier:seconds"], seconds 0 = permanent
+
+default-kit: starter
+
+kits:
+  starter:
+    display: "&aStarter"
+    icon: { material: IRON_SWORD }
+    price: 0
+    description:
+      - "&7The classic loadout."
+      - "&7Free for everyone."
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "255,255,255", unbreakable: true }
+      chestplate: { material: LEATHER_CHESTPLATE, color: "255,255,255", unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "255,255,255", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "255,255,255", unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, name: "&fStarter Sword", unbreakable: true }
+      1: { material: STICK, name: "&fKnockback Stick", enchants: { KNOCKBACK: 1 } }
+      2: { material: WOOD_PICKAXE, name: "&fPickaxe", enchants: { DIG_SPEED: 2 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  builder:
+    display: "&eBuilder"
+    icon: { material: SANDSTONE }
+    price: 400
+    description:
+      - "&7More blocks, cobwebs and a faster pickaxe."
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "255,170,0", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "255,170,0", unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, name: "&fBuilder Sword", unbreakable: true }
+      1: { material: STICK, name: "&fKnockback Stick", enchants: { KNOCKBACK: 1 } }
+      2: { material: IRON_PICKAXE, name: "&fPickaxe", enchants: { DIG_SPEED: 3 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: SANDSTONE, amount: 64 }
+      5: { material: SANDSTONE, amount: 64 }
+      6: { material: WEB, amount: 4 }
+      8: { material: GOLDEN_APPLE, amount: 3 }
+
+  archer:
+    display: "&bArcher"
+    icon: { material: BOW }
+    price: 750
+    description:
+      - "&7Pick them off from range."
+      - "&7Faster, but lightly armoured."
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "0,170,170", unbreakable: true }
+      chestplate: { material: LEATHER_CHESTPLATE, color: "0,170,170", unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "0,170,170", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "0,170,170", unbreakable: true }
+    effects: ["SPEED:0:0"]
+    items:
+      0: { material: STONE_SWORD, name: "&fBackup Sword", unbreakable: true }
+      1: { material: BOW, name: "&fLongbow", enchants: { ARROW_DAMAGE: 1, ARROW_INFINITE: 1 }, unbreakable: true }
+      2: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+      9: { material: ARROW }
+
+  tank:
+    display: "&cTank"
+    icon: { material: IRON_CHESTPLATE }
+    price: 1200
+    description:
+      - "&7Heavy armour, slower movement."
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    effects: ["SLOW:0:0"]
+    items:
+      0: { material: IRON_SWORD, name: "&fHeavy Blade", unbreakable: true }
+      1: { material: SANDSTONE, amount: 64 }
+      2: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 4 }
+
+  champion:
+    display: "&6&lChampion"
+    icon: { material: DIAMOND_SWORD }
+    # Rank-only kit: needs the permission, cannot be bought.
+    price: 0
+    permission: buildffa.kit.champion
+    description:
+      - "&7Reserved for ranked players."
+    armor:
+      helmet: { material: DIAMOND_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: DIAMOND_LEGGINGS, unbreakable: true }
+      boots: { material: DIAMOND_BOOTS, unbreakable: true }
+    items:
+      0: { material: DIAMOND_SWORD, name: "&6Champion Blade", unbreakable: true }
+      1: { material: STICK, name: "&fKnockback Stick", enchants: { KNOCKBACK: 2 } }
+      2: { material: IRON_PICKAXE, name: "&fPickaxe", enchants: { DIG_SPEED: 3 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: SANDSTONE, amount: 64 }
+      5: { material: ENDER_PEARL, amount: 1 }
+      8: { material: GOLDEN_APPLE, amount: 4 }
+
+
+  knight:
+    display: "&cKnight"
+    icon: { material: IRON_SWORD }
+    price: 1600
+    description: ["&7A balanced melee loadout.", "&7Extra armour and a strong blade."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, name: "&cKnight Sword", unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 1 } }
+      2: { material: IRON_PICKAXE, enchants: { DIG_SPEED: 2 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: WEB, amount: 2 }
+      8: { material: GOLDEN_APPLE, amount: 3 }
+
+  scout:
+    display: "&bScout"
+    icon: { material: FEATHER }
+    price: 1100
+    description: ["&7Fast movement and light gear."]
+    effects: ["SPEED:0:0"]
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "0,170,255", unbreakable: true }
+      chestplate: { material: LEATHER_CHESTPLATE, color: "0,170,255", unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "0,170,255", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "0,170,255", unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 1 } }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: ENDER_PEARL }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  ruby-guardian:
+    display: "&c&lRuby Guardian"
+    icon: { material: DIAMOND_CHESTPLATE }
+    price: 0
+    permission: buildffa.rank.ruby
+    description: ["&7Exclusive high-rating rank kit."]
+    armor:
+      helmet: { material: DIAMOND_HELMET, unbreakable: true }
+      chestplate: { material: DIAMOND_CHESTPLATE, unbreakable: true }
+      leggings: { material: DIAMOND_LEGGINGS, unbreakable: true }
+      boots: { material: DIAMOND_BOOTS, unbreakable: true }
+    items:
+      0: { material: DIAMOND_SWORD, name: "&cRuby Blade", unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 2 } }
+      2: { material: IRON_PICKAXE, enchants: { DIG_SPEED: 4 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: ENDER_PEARL, amount: 2 }
+      8: { material: GOLDEN_APPLE, amount: 4 }
+
+  assassin:
+    display: "&5&lAssassin"
+    icon: { material: IRON_SWORD }
+    price: 1800
+    description: ["&7Strike quickly and escape.", "&7Speed, pearls and light armour."]
+    effects: ["SPEED:1:0"]
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "85,0,120", unbreakable: true }
+      chestplate: { material: LEATHER_CHESTPLATE, color: "85,0,120", unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "85,0,120", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "85,0,120", unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, name: "&5Shadow Blade", enchants: { DAMAGE_ALL: 2 }, unbreakable: true }
+      1: { material: ENDER_PEARL, amount: 2 }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: WEB, amount: 2 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  berserker:
+    display: "&c&lBerserker"
+    icon: { material: IRON_AXE }
+    price: 2200
+    description: ["&7Heavy hits and aggressive combat."]
+    effects: ["INCREASE_DAMAGE:0:0"]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_AXE, name: "&cRage Axe", enchants: { DAMAGE_ALL: 1 }, unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 1 } }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: GOLDEN_APPLE, amount: 3 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  miner:
+    display: "&7&lMiner"
+    icon: { material: IRON_PICKAXE }
+    price: 900
+    description: ["&7Build fast and control the arena."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, unbreakable: true }
+      1: { material: IRON_PICKAXE, enchants: { DIG_SPEED: 4 }, unbreakable: true }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: COBBLESTONE, amount: 64 }
+      5: { material: WEB, amount: 3 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  ninja:
+    display: "&8&lNinja"
+    icon: { material: FEATHER }
+    price: 2500
+    description: ["&7Fast movement and tricky escapes."]
+    effects: ["SPEED:1:0", "JUMP:1:0"]
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "35,35,35", unbreakable: true }
+      chestplate: { material: LEATHER_CHESTPLATE, color: "35,35,35", unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "35,35,35", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "35,35,35", unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, enchants: { DAMAGE_ALL: 1 }, unbreakable: true }
+      1: { material: ENDER_PEARL, amount: 3 }
+      2: { material: WEB, amount: 2 }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  pyro:
+    display: "&6&lPyromancer"
+    icon: { material: FIREBALL }
+    price: 2100
+    description: ["&7Use fire to pressure your opponents."]
+    armor:
+      helmet: { material: GOLD_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: GOLD_BOOTS, unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, enchants: { FIRE_ASPECT: 1 }, unbreakable: true }
+      1: { material: FLINT_AND_STEEL, unbreakable: true }
+      2: { material: FIREBALL, amount: 2 }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  frost:
+    display: "&b&lFrost"
+    icon: { material: SNOW_BALL }
+    price: 1900
+    description: ["&7Slow enemies and keep your distance."]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, unbreakable: true }
+      1: { material: SNOW_BALL, amount: 16 }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: WEB, amount: 3 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  demolisher:
+    display: "&4&lDemolisher"
+    icon: { material: TNT }
+    price: 2800
+    description: ["&7Explosive pressure and strong building tools."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: CHAINMAIL_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, unbreakable: true }
+      1: { material: TNT, amount: 4 }
+      2: { material: FLINT_AND_STEEL, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: STONE_PICKAXE, enchants: { DIG_SPEED: 3 }, unbreakable: true }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  medic:
+    display: "&a&lMedic"
+    icon: { material: POTION, data: 16421 }
+    price: 2000
+    description: ["&7A support loadout with extra healing."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: CHAINMAIL_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, unbreakable: true }
+      1: { material: POTION, data: 16421, amount: 2 }
+      2: { material: GOLDEN_APPLE, amount: 4 }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: STICK, enchants: { KNOCKBACK: 1 } }
+
+  enderman:
+    display: "&5&lEnderman"
+    icon: { material: ENDER_PEARL }
+    price: 2600
+    description: ["&7Teleport around the battlefield."]
+    effects: ["SPEED:0:0"]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, unbreakable: true }
+      1: { material: ENDER_PEARL, amount: 5 }
+      2: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  fisherman:
+    display: "&3&lFisherman"
+    icon: { material: FISHING_ROD }
+    price: 1400
+    description: ["&7Pull opponents out of position."]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: CHAINMAIL_BOOTS, unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, unbreakable: true }
+      1: { material: FISHING_ROD, unbreakable: true }
+      2: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  gladiator:
+    display: "&6&lGladiator"
+    icon: { material: GOLD_SWORD }
+    price: 3200
+    description: ["&7A premium all-round melee kit."]
+    permission: buildffa.kit.gladiator
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: DIAMOND_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: DIAMOND_SWORD, name: "&6Gladiator Blade", unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 2 } }
+      2: { material: IRON_PICKAXE, enchants: { DIG_SPEED: 3 }, unbreakable: true }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: ENDER_PEARL, amount: 2 }
+      8: { material: GOLDEN_APPLE, amount: 4 }
+
+  phantom:
+    display: "&d&lPhantom"
+    icon: { material: FEATHER }
+    price: 3000
+    description: ["&7An elite mobility kit for experienced players."]
+    permission: buildffa.rank.emerald
+    effects: ["SPEED:1:0", "JUMP:1:0"]
+    armor:
+      helmet: { material: DIAMOND_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: DIAMOND_BOOTS, unbreakable: true }
+    items:
+      0: { material: DIAMOND_SWORD, name: "&dPhantom Edge", unbreakable: true }
+      1: { material: ENDER_PEARL, amount: 3 }
+      2: { material: WEB, amount: 3 }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 3 }
+
+  viper:
+    display: "&2&lViper"
+    icon: { material: STONE_SWORD }
+    price: 2100
+    description: ["&7A poison-themed hit-and-run kit.", "&7Fast movement with a bow backup."]
+    effects: ["SPEED:0:0"]
+    armor:
+      helmet: { material: LEATHER_HELMET, color: "35,120,35", unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: LEATHER_LEGGINGS, color: "35,120,35", unbreakable: true }
+      boots: { material: LEATHER_BOOTS, color: "35,120,35", unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, name: "&2Viper Fang", enchants: { DAMAGE_ALL: 1 }, unbreakable: true }
+      1: { material: BOW, enchants: { ARROW_INFINITE: 1 }, unbreakable: true }
+      2: { material: ARROW }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: WEB, amount: 2 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  paladin:
+    display: "&e&lPaladin"
+    icon: { material: GOLD_CHESTPLATE }
+    price: 2800
+    description: ["&7A defensive kit with strong armour.", "&7Built to hold the centre of the arena."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: GOLD_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, name: "&eOathkeeper", unbreakable: true }
+      1: { material: GOLDEN_APPLE, amount: 2 }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  engineer:
+    display: "&6&lEngineer"
+    icon: { material: IRON_PICKAXE }
+    price: 1900
+    description: ["&7A utility kit for creative builders.", "&7Extra blocks and webs for control."]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: CHAINMAIL_BOOTS, unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, unbreakable: true }
+      1: { material: IRON_PICKAXE, enchants: { DIG_SPEED: 3 }, unbreakable: true }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: SANDSTONE, amount: 64 }
+      4: { material: COBBLESTONE, amount: 64 }
+      5: { material: WEB, amount: 5 }
+      8: { material: GOLDEN_APPLE, amount: 2 }
+
+  samurai:
+    display: "&c&lSamurai"
+    icon: { material: IRON_SWORD }
+    price: 3200
+    description: ["&7A precise melee loadout.", "&7Strong blade, light utility."]
+    armor:
+      helmet: { material: IRON_HELMET, unbreakable: true }
+      chestplate: { material: CHAINMAIL_CHESTPLATE, unbreakable: true }
+      leggings: { material: IRON_LEGGINGS, unbreakable: true }
+      boots: { material: CHAINMAIL_BOOTS, unbreakable: true }
+    items:
+      0: { material: IRON_SWORD, name: "&cKatana", enchants: { DAMAGE_ALL: 2 }, unbreakable: true }
+      1: { material: STICK, enchants: { KNOCKBACK: 1 } }
+      2: { material: ENDER_PEARL }
+      3: { material: SANDSTONE, amount: 64 }
+      8: { material: GOLDEN_APPLE, amount: 3 }
+
+  trapper:
+    display: "&5&lTrapper"
+    icon: { material: WEB }
+    price: 2400
+    description: ["&7Control fights with webs and blocks.", "&7Punish careless pushes."]
+    armor:
+      helmet: { material: CHAINMAIL_HELMET, unbreakable: true }
+      chestplate: { material: IRON_CHESTPLATE, unbreakable: true }
+      leggings: { material: CHAINMAIL_LEGGINGS, unbreakable: true }
+      boots: { material: IRON_BOOTS, unbreakable: true }
+    items:
+      0: { material: STONE_SWORD, unbreakable: true }
+      1: { material: WEB, amount: 8 }
+      2: { material: SANDSTONE, amount: 64 }
+      3: { material: STICK, enchants: { KNOCKBACK: 1 } }
+      8: { material: GOLDEN_APPLE, amount: 2 }

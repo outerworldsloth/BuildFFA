@@ -1,0 +1,97 @@
+# Cosmetics
+#
+# type:      KILL_EFFECT (played where your victim died) or TRAIL (follows you while moving)
+# effect:    name from org.bukkit.Effect, for example HEART, FLAME, CLOUD, NOTE, WITCH_MAGIC
+# count:     how many particles per play
+# spread:    how far the particles scatter, in blocks
+# lightning: true adds a harmless lightning strike (kill effects only)
+# price / permission work as in kits.yml
+
+cosmetics:
+  crit-burst:
+    type: KILL_EFFECT
+    display: "&fCritical Burst"
+    icon: { material: IRON_SWORD }
+    price: 0
+    effect: CRIT
+    count: 20
+    spread: 1.5
+
+  heart-burst:
+    type: KILL_EFFECT
+    display: "&dHeart Burst"
+    icon: { material: RED_ROSE }
+    price: 250
+    effect: HEART
+    count: 10
+    spread: 1.5
+
+  flame-burst:
+    type: KILL_EFFECT
+    display: "&6Flame Burst"
+    icon: { material: BLAZE_POWDER }
+    price: 400
+    effect: MOBSPAWNER_FLAMES
+    count: 12
+    spread: 1.2
+
+  firework-burst:
+    type: KILL_EFFECT
+    display: "&eFirework Burst"
+    icon: { material: FIREWORK_CHARGE }
+    price: 600
+    effect: FIREWORKS_SPARK
+    count: 30
+    spread: 2.0
+
+  lightning-strike:
+    type: KILL_EFFECT
+    display: "&b&lLightning Strike"
+    icon: { material: BLAZE_ROD }
+    price: 1000
+    lightning: true
+
+  flame-trail:
+    type: TRAIL
+    display: "&cFlame Trail"
+    icon: { material: FIREBALL }
+    price: 300
+    effect: FLAME
+    count: 2
+    spread: 0.4
+
+  heart-trail:
+    type: TRAIL
+    display: "&dHeart Trail"
+    icon: { material: RED_ROSE }
+    price: 300
+    effect: HEART
+    count: 1
+    spread: 0.5
+
+  music-trail:
+    type: TRAIL
+    display: "&aMusic Trail"
+    icon: { material: NOTE_BLOCK }
+    price: 350
+    effect: NOTE
+    count: 1
+    spread: 0.5
+
+  magic-trail:
+    type: TRAIL
+    display: "&5Magic Trail"
+    icon: { material: BREWING_STAND_ITEM }
+    price: 500
+    effect: WITCH_MAGIC
+    count: 4
+    spread: 0.6
+
+  happy-trail:
+    type: TRAIL
+    display: "&2Happy Trail"
+    icon: { material: EMERALD }
+    price: 500
+    effect: HAPPY_VILLAGER
+    count: 3
+    spread: 0.6
