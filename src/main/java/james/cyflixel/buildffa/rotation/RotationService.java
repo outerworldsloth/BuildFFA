@@ -56,7 +56,6 @@ public final class RotationService {
     }
 
     private void tick() {
-        if (plugin.mapPaster() != null && plugin.mapPaster().isBusy()) return;
         Settings settings = plugin.settings();
         if (!settings.rotationEnabled) {
             return;
@@ -78,8 +77,7 @@ public final class RotationService {
             return;
         }
         if (secondsRemaining == 10 || secondsRemaining <= 5) {
-            plugin.messages().broadcast("rotation.countdown", "seconds", String.valueOf(secondsRemaining),
-                    "unit", secondsRemaining == 1 ? "second" : "seconds");
+            plugin.messages().broadcast("rotation.countdown", "seconds", String.valueOf(secondsRemaining), "unit", unit(secondsRemaining));
         }
     }
 
@@ -94,39 +92,8 @@ public final class RotationService {
         }
     }
 
-    /**
-     * Makes {@code next} active. Imported in-place maps are pasted as blocks
-     * into their configured region of the existing lobby world first; the
-     * destination world's entities (Citizens NPCs and holograms) are untouched.
-     */
-    public void switchTo(final Arena next) {
-        if (next == null || !next.isPlayable()) {
-            plugin.messages().broadcast("rotation.error", "reason", "That map is not ready yet.");
-            return;
-        }
-        if (plugin.mapPaster() != null && plugin.mapPaster().isBusy()) {
-            plugin.messages().broadcast("rotation.error", "reason", "A map change is already in progress.");
-            return;
-        }
-        if (next.usesInPlaceTemplate()) {
-            if (!next.isReadyToPaste()) {
-                plugin.messages().broadcast("rotation.error", "reason",
-                        "Set template POS1, template POS2 and the paste location in the map editor first.");
-                return;
-            }
-            plugin.mapPaster().paste(next, error -> {
-                if (error != null) {
-                    plugin.messages().broadcast("rotation.error", "reason", error);
-                    return;
-                }
-                activate(next);
-            });
-            return;
-        }
-        activate(next);
-    }
-
-    private void activate(Arena next) {
+    /** Makes {@code next} the active arena, wipes temporary blocks and moves every player over. */
+    public void switchTo(Arena next) {
         plugin.arenas().setCurrent(next);
         plugin.blocks().clearAll();
         vote = null;
@@ -175,6 +142,10 @@ public final class RotationService {
 
     public void setSecondsRemaining(int seconds) {
         this.secondsRemaining = Math.max(1, seconds);
+    }
+
+    public static String unit(int seconds) {
+        return seconds == 1 ? "second" : "seconds";
     }
 
     private Arena pickNext() {

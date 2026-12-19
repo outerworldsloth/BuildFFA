@@ -113,14 +113,14 @@ public final class ProfileRepository implements AutoCloseable {
     }
 
     public synchronized List<TopEntry> top(Stat stat, int limit) throws SQLException {
-        String sql = "SELECT uuid, name, " + stat.sqlExpression() + " AS value FROM profiles WHERE "
+        String sql = "SELECT name, " + stat.sqlExpression() + " AS value FROM profiles WHERE "
                 + stat.sqlFilter() + " ORDER BY value DESC, name ASC LIMIT ?";
         List<TopEntry> out = new ArrayList<>();
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, limit);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    out.add(new TopEntry(UUID.fromString(rs.getString("uuid")), rs.getString("name"), rs.getDouble("value")));
+                    out.add(new TopEntry(rs.getString("name"), rs.getDouble("value")));
                 }
             }
         }

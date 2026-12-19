@@ -1,6 +1,8 @@
 package james.cyflixel.buildffa;
 
 import james.cyflixel.buildffa.arena.ArenaManager;
+import james.cyflixel.buildffa.arena.MapImporter;
+import james.cyflixel.buildffa.gui.PromptManager;
 import james.cyflixel.buildffa.build.BlockTracker;
 import james.cyflixel.buildffa.build.BuildModeManager;
 import james.cyflixel.buildffa.combat.CombatService;
@@ -18,11 +20,6 @@ import james.cyflixel.buildffa.data.LeaderboardService;
 import james.cyflixel.buildffa.data.ProfileManager;
 import james.cyflixel.buildffa.data.ProfileRepository;
 import james.cyflixel.buildffa.hologram.HologramService;
-import james.cyflixel.buildffa.importer.MapImporter;
-import james.cyflixel.buildffa.importer.MapPasteService;
-import james.cyflixel.buildffa.prompt.ChatPromptManager;
-import james.cyflixel.buildffa.rank.RankManager;
-import james.cyflixel.buildffa.rank.RankChatListener;
 import james.cyflixel.buildffa.event.EventManager;
 import james.cyflixel.buildffa.game.GameService;
 import james.cyflixel.buildffa.kit.KitManager;
@@ -56,7 +53,7 @@ import java.util.logging.Level;
 public final class BuildFFAPlugin extends JavaPlugin {
 
     private static final String[] RESOURCES = {
-            "messages.yml", "kits.yml", "shop.yml", "cosmetics.yml", "events.yml", "scoreboard.yml", "holograms.yml", "ranks.yml"};
+            "messages.yml", "kits.yml", "shop.yml", "cosmetics.yml", "events.yml", "scoreboard.yml", "holograms.yml"};
     private static final String[] PLAYER_COMMANDS = {
             "kits", "kiteditor", "shop", "cosmetics", "stats", "top", "vote", "build"};
 
@@ -66,6 +63,8 @@ public final class BuildFFAPlugin extends JavaPlugin {
     private ProfileManager profiles;
     private LeaderboardService leaderboards;
     private ArenaManager arenas;
+    private final MapImporter importer = new MapImporter(this);
+    private final PromptManager prompts = new PromptManager(this);
     private BlockTracker blocks;
     private BuildModeManager buildMode;
     private KitManager kits;
@@ -79,10 +78,6 @@ public final class BuildFFAPlugin extends JavaPlugin {
     private ScoreboardService scoreboards;
     private PlaceholderService placeholders;
     private HologramService holograms;
-    private MapImporter mapImporter;
-    private MapPasteService mapPaster;
-    private ChatPromptManager prompts;
-    private RankManager ranks;
 
     @Override
     public void onEnable() {
@@ -108,11 +103,6 @@ public final class BuildFFAPlugin extends JavaPlugin {
         profiles = new ProfileManager(this, repository);
         leaderboards = new LeaderboardService(this, repository);
         arenas = new ArenaManager(this);
-        mapImporter = new MapImporter(this);
-        mapPaster = new MapPasteService(this);
-        prompts = new ChatPromptManager(this);
-        ranks = new RankManager(this);
-        ranks.load();
         blocks = new BlockTracker(this);
         buildMode = new BuildModeManager(this);
         kits = new KitManager(this);
@@ -152,7 +142,6 @@ public final class BuildFFAPlugin extends JavaPlugin {
             return;
         }
         rotation.stop();
-        if (mapPaster != null) mapPaster.stop();
         events.shutdown();
         cosmetics.stopTrails();
         scoreboards.stop();
@@ -175,10 +164,6 @@ public final class BuildFFAPlugin extends JavaPlugin {
         kits.load();
         shop.load();
         cosmetics.load();
-        ranks.load();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            ranks.apply(player);
-        }
         startServices();
     }
 
@@ -198,9 +183,8 @@ public final class BuildFFAPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new BuildListener(this), this);
         Bukkit.getPluginManager().registerEvents(new CombatListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new GuiListener(), this);
         Bukkit.getPluginManager().registerEvents(prompts, this);
-        Bukkit.getPluginManager().registerEvents(new RankChatListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new GuiListener(), this);
         Bukkit.getPluginManager().registerEvents(new UnknownCommandListener(this), this);
     }
 
@@ -253,6 +237,10 @@ public final class BuildFFAPlugin extends JavaPlugin {
         return arenas;
     }
 
+    public MapImporter importer() { return importer; }
+
+    public PromptManager prompts() { return prompts; }
+
     public BlockTracker blocks() {
         return blocks;
     }
@@ -302,12 +290,4 @@ public final class BuildFFAPlugin extends JavaPlugin {
     }
 
     public HologramService holograms() { return holograms; }
-
-    public MapImporter mapImporter() { return mapImporter; }
-
-    public MapPasteService mapPaster() { return mapPaster; }
-
-    public ChatPromptManager prompts() { return prompts; }
-
-    public RankManager ranks() { return ranks; }
 }

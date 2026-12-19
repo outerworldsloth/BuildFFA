@@ -32,6 +32,14 @@ public final class Messages {
         File file = new File(plugin.getDataFolder(), "messages.yml");
         if (!file.exists()) {
             plugin.saveResource("messages.yml", false);
+        } else if (YamlConfiguration.loadConfiguration(file).getInt("messages-version", 1) < 2) {
+            // Old layout (with the [BuildFFA] prefix): keep a backup and install the new one.
+            File backup = new File(plugin.getDataFolder(), "messages.old.yml");
+            if (backup.exists()) {
+                backup.delete();
+            }
+            file.renameTo(backup);
+            plugin.saveResource("messages.yml", false);
         }
         config = YamlConfiguration.loadConfiguration(file);
 
@@ -40,28 +48,7 @@ public final class Messages {
             config.setDefaults(YamlConfiguration.loadConfiguration(
                     new InputStreamReader(bundled, StandardCharsets.UTF_8)));
         }
-        // Keep chat output clean even when upgrading a server with an older
-        // messages.yml that still contains the legacy [BuildFFA] prefix.
-        prefix = "";
-        boolean migrated = false;
-        String countdown = config.getString("rotation.countdown", "");
-        if (countdown.toLowerCase(java.util.Locale.ROOT).contains("second(s)")) {
-            config.set("rotation.countdown", "&7Map changing in &e{seconds} {unit}.");
-            migrated = true;
-        }
-        String timer = config.getString("map.timer-set", "");
-        if (timer.toLowerCase(java.util.Locale.ROOT).contains("second(s)")) {
-            config.set("map.timer-set", "&aMap changing in &e{seconds} {unit}&a.");
-            migrated = true;
-        }
-        String setup = config.getString("setup.no-arena", "");
-        if (setup.contains("/buildffa arena create")) {
-            config.set("setup.no-arena", "&eNo map is ready yet. Open &6/buildffa &eto import a map and set its spawn.");
-            migrated = true;
-        }
-        if (migrated) {
-            try { config.save(file); } catch (java.io.IOException ignored) { /* defaults still work in memory */ }
-        }
+        prefix = config.getString("prefix", "");
     }
 
     /**

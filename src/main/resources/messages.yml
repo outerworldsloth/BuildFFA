@@ -1,6 +1,7 @@
 # Messages. Colour codes use &. {braces} are filled in by the plugin and can be moved around.
-# {prefix} is replaced with the prefix below. Set a message to "" to hide it.
+# {prefix} is replaced with the prefix below (empty by default). Set a message to "" to hide it.
 
+messages-version: 2
 prefix: ""
 
 command:
@@ -8,11 +9,11 @@ command:
   unknown: "&fUnknown command. Type \"/help\" for help."
   no-permission: "{prefix}&cYou do not have permission to do that."
   players-only: "{prefix}&cThis command can only be used by a player."
-  usage: "{prefix}&cUsage: &e{usage}"
+  usage: "&cUsage: &e{usage}"
   unknown-subcommand: "{prefix}&cUnknown subcommand '&e{input}&c'."
   unknown-argument: "{prefix}&cUnknown {kind} '&e{input}&c'."
   did-you-mean: "{prefix}&eDid you mean: &a{suggestions}&e?"
-  help-hint: "{prefix}&7Use &e{command} &7for a list of commands."
+  help-hint: "&7Use &e{command} &7for a list of commands."
   invalid-number: "{prefix}&c'&e{input}&c' is not a valid number."
 
 # Layout of the admin help list.
@@ -23,7 +24,7 @@ help:
   page: "&7Page &e{page}&7/&e{pages} &7- use &e{command} <page>"
 
 setup:
-  no-arena: "&eNo map is ready yet. Open &6/buildffa &eto import a map and set its spawn."
+  no-arena: "&eNo map is set up yet. Type &6/buildffa&e and click &aImport a map&e."
 
 admin:
   reloaded: "{prefix}&aConfiguration reloaded."
@@ -39,7 +40,7 @@ admin:
 arena:
   invalid-id: "{prefix}&cArena ids may only contain a-z, 0-9, '-' and '_' (max 24 characters)."
   exists: "{prefix}&cAn arena called '&e{arena}&c' already exists."
-  created: "{prefix}&aCreated arena &e{arena}&a in world &e{world}&a. Stand where players should spawn and run &6/buildffa arena addspawn {arena}&a."
+  created: "&aImported map &e{arena}&a. Stand where players should spawn and click &6Set spawn&a in the menu."
   is-current: "{prefix}&c'&e{arena}&c' is the active arena. Switch to another map first."
   deleted: "{prefix}&aDeleted arena &e{arena}&a."
   none: "{prefix}&7There are no arenas yet."
@@ -52,9 +53,12 @@ arena:
   spawns-cleared: "{prefix}&aRemoved every spawn of &e{arena}&a."
   void-set: "{prefix}&aPlayers below Y &e{y}&a now die in &e{arena}&a."
   height-set: "{prefix}&aBuilding in &e{arena}&a is now limited to Y &e{y}&a."
-  name-set: "{prefix}&aDisplay name of &e{arena}&a set to {name}&a."
+  name-set: "&aMap &e{arena}&a is now called {name}&a."
+  spawn-set: "&aSpawn of &e{arena}&a saved at your position."
+  rename-prompt: "&eType the new name for &6{arena}&e in chat. Type &ccancel&e to stop."
+  cancelled: "&7Cancelled."
   icon-set: "{prefix}&aIcon of &e{arena}&a set to &e{icon}&a."
-  not-playable: "{prefix}&cArena '&e{arena}&c' is not playable: it needs a loaded world and at least one spawn."
+  not-playable: "&cArena '&e{arena}&c' is not playable: it needs a loaded world and at least one spawn."
   info:
     - "&6Arena &e{id}"
     - "&7Name: &f{name}"
@@ -65,11 +69,10 @@ arena:
 map:
   cannot-vote: "{prefix}&cThere is no other playable arena to vote for."
   vote-cancelled: "{prefix}&aThe map vote was cancelled."
-  timer-set: "&aMap changing in &e{seconds} {unit}&a."
+  timer-set: "&aThe map changes in &e{seconds} &a{unit}."
 
 rotation:
-  error: "&cMap change unavailable: {reason}"
-  countdown: "&7Map changing in &e{seconds} {unit}."
+  countdown: "&7Map changing in &e{seconds} &7{unit}..."
   changed: "{prefix}&aNow playing &e{arena}&a!"
   vote-header: "{prefix}&6Vote for the next map! &7Click an option or use &e/vote <map>&7."
   vote-option: " &8» &e{arena} &7(click to vote)"
@@ -103,8 +106,8 @@ build:
 
 combat:
   kill: "{prefix}&aYou killed &e{victim} &7(&6+{coins} coins&7, streak &e{streak}&7)"
-  killed-by: "{prefix}&cYou were killed by &e{killer}&c."
-  died: "{prefix}&cYou died."
+  killed-by: ""
+  died: ""
   assist: "{prefix}&7Assist on &e{victim} &7(&6+{coins} coins&7)"
   streak-milestone: "{prefix}&6{player} &7is on a &e{streak} &7kill streak!"
   streak-shutdown: "{prefix}&a{player} &7ended the &e{streak} &7kill streak of &c{victim}&7!"
@@ -194,3 +197,20 @@ gui:
     votes: "&7Votes: &e{votes}"
     your-vote: "&aYour vote"
     click: "&eClick to vote"
+  admin:
+    title: "&8BuildFFA Admin"
+  maps:
+    title: "&8Maps"
+  map:
+    title: "&8Map: {arena}"
+  import:
+    title: "&8Import a map"
+    empty: "&cNothing found. Put a .zip or a world folder into plugins/BuildFFA/maps"
+    done: "&aImporting &e{name}&a..."
+    failed: "&cImport failed: &7{reason}"
+    exists: "&cA map called &e{arena}&c already exists."
+    invalid: "&cThat is not a world (no level.dat found)."
+  events:
+    title: "&8Events"
+
+import-help: "&7Maps folder: &eplugins/BuildFFA/maps"

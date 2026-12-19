@@ -42,18 +42,6 @@ public final class ArenaManager {
                     continue;
                 }
                 Arena arena = new Arena(key.toLowerCase(Locale.ROOT), s.getString("world", "world"));
-                arena.setTemplateWorldName(s.getString("template-world", ""));
-                int[] pos1 = parseBlockPoint(s.getString("template-pos1", ""));
-                int[] pos2 = parseBlockPoint(s.getString("template-pos2", ""));
-                if (pos1 != null) arena.setTemplatePos1(pos1[0], pos1[1], pos1[2]);
-                if (pos2 != null) arena.setTemplatePos2(pos2[0], pos2[1], pos2[2]);
-                SpawnPoint pasteOrigin = SpawnPoint.parse(s.getString("paste-origin", ""));
-                if (pasteOrigin != null) arena.setPasteOrigin(pasteOrigin);
-                if (s.contains("map-bounds.x1")) {
-                    arena.setMapBounds(s.getInt("map-bounds.x1"), s.getInt("map-bounds.y1"),
-                            s.getInt("map-bounds.z1"), s.getInt("map-bounds.x2"),
-                            s.getInt("map-bounds.y2"), s.getInt("map-bounds.z2"));
-                }
                 arena.setDisplayName(s.getString("display-name", key));
                 Material icon = Material.matchMaterial(s.getString("icon", "GRASS"));
                 arena.setIcon(icon == null ? Material.GRASS : icon);
@@ -94,18 +82,6 @@ public final class ArenaManager {
         for (Arena arena : arenas.values()) {
             String path = "arenas." + arena.id();
             yaml.set(path + ".world", arena.worldName());
-            yaml.set(path + ".template-world", arena.templateWorldName() == null ? "" : arena.templateWorldName());
-            int[] templatePos1 = arena.templatePos1();
-            int[] templatePos2 = arena.templatePos2();
-            yaml.set(path + ".template-pos1", templatePos1 == null ? "" : templatePos1[0] + "," + templatePos1[1] + "," + templatePos1[2]);
-            yaml.set(path + ".template-pos2", templatePos2 == null ? "" : templatePos2[0] + "," + templatePos2[1] + "," + templatePos2[2]);
-            yaml.set(path + ".paste-origin", arena.pasteOrigin() == null ? "" : arena.pasteOrigin().serialize());
-            int[] mapBounds = arena.mapBounds();
-            if (mapBounds != null) {
-                yaml.set(path + ".map-bounds.x1", mapBounds[0]); yaml.set(path + ".map-bounds.y1", mapBounds[1]);
-                yaml.set(path + ".map-bounds.z1", mapBounds[2]); yaml.set(path + ".map-bounds.x2", mapBounds[3]);
-                yaml.set(path + ".map-bounds.y2", mapBounds[4]); yaml.set(path + ".map-bounds.z2", mapBounds[5]);
-            }
             yaml.set(path + ".display-name", arena.displayName());
             yaml.set(path + ".icon", arena.icon().name());
             yaml.set(path + ".void-y", arena.voidY());
@@ -197,35 +173,15 @@ public final class ArenaManager {
     }
 
     private void ensureWorldLoaded(Arena arena) {
-        if (arena.world() == null) {
-            File folder = new File(Bukkit.getWorldContainer(), arena.worldName());
-            if (folder.isDirectory()) {
-                plugin.getLogger().info("Loading arena world '" + arena.worldName() + "' for " + arena.id());
-                Bukkit.createWorld(new WorldCreator(arena.worldName()));
-            } else {
-                plugin.getLogger().warning("World '" + arena.worldName() + "' of arena " + arena.id() + " does not exist");
-            }
+        if (arena.world() != null) {
+            return;
         }
-        if (arena.usesInPlaceTemplate() && Bukkit.getWorld(arena.templateWorldName()) == null) {
-            File templateFolder = new File(Bukkit.getWorldContainer(), arena.templateWorldName());
-            if (templateFolder.isDirectory()) {
-                plugin.getLogger().info("Loading map template '" + arena.templateWorldName() + "' for " + arena.id());
-                Bukkit.createWorld(new WorldCreator(arena.templateWorldName()));
-            } else {
-                plugin.getLogger().warning("Template world '" + arena.templateWorldName() + "' for " + arena.id() + " does not exist");
-            }
-        }
-    }
-
-    private static int[] parseBlockPoint(String raw) {
-        if (raw == null || raw.trim().isEmpty()) return null;
-        String[] parts = raw.split(",");
-        if (parts.length != 3) return null;
-        try {
-            return new int[] { Integer.parseInt(parts[0].trim()), Integer.parseInt(parts[1].trim()),
-                    Integer.parseInt(parts[2].trim()) };
-        } catch (NumberFormatException ignored) {
-            return null;
+        File folder = new File(Bukkit.getWorldContainer(), arena.worldName());
+        if (folder.isDirectory()) {
+            plugin.getLogger().info("Loading world '" + arena.worldName() + "' for arena " + arena.id());
+            Bukkit.createWorld(new WorldCreator(arena.worldName()));
+        } else {
+            plugin.getLogger().warning("World '" + arena.worldName() + "' of arena " + arena.id() + " does not exist");
         }
     }
 

@@ -69,8 +69,7 @@ public final class HologramService {
             spawn(base.clone().add(0, 0.25, 0), "&7Top " + label(stat) + " lifetime", ids);
             int n = 0;
             for (TopEntry entry : plugin.leaderboards().top(stat)) {
-                n++; String prefix = entry.uuid() == null ? "" : plugin.ranks().prefixFor(entry.uuid());
-                spawn(base.clone().subtract(0, n * 0.25 - 0.25, 0), "&a" + n + ". " + prefix + entry.name() + " &7- &e" + stat.format(entry.value()), ids);
+                n++; spawn(base.clone().subtract(0, n * 0.25 - 0.25, 0), "&a" + n + ". &7" + entry.name() + " &7- &e" + stat.format(entry.value()), ids);
             }
             spawned.put(key, ids);
         }

@@ -47,10 +47,6 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        if (arena.hasMapBounds() && !arena.isInsideMapBounds(block.getLocation())) {
-            event.setCancelled(true);
-            return;
-        }
         if (arena.isInsidePlatform(block.getLocation())) {
             event.setCancelled(true);
             return;

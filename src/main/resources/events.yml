@@ -1,6 +1,20 @@
-# Timed BuildFFA events. Set enabled: false to disable an event.
-# Supported types: potion, double-coins, bounty.
-# Potion events accept any Spigot 1.8 PotionEffectType name for effect.
+# Random events. Remove an entry or set enabled: false to take it out of the rotation.
+#
+# type:
+#   double-coins  every coin reward is multiplied (multiplier)
+#   potion        every player gets one potion effect (effect, amplifier, cancel-fall-damage)
+#   bounty        one random player is marked; whoever kills them wins bounty-coins
+#   gift          everyone gets items (items: slot-style list) and/or a full heal (heal: true)
+#   coin-rain     every player is paid coins on an interval (coins, interval-seconds)
+#   kill-reward   every kill pays extra coins (bonus-coins)
+#   rating-boost  rating gained from kills is multiplied (multiplier)
+#   heal-pulse    everyone is healed on an interval (heal-hearts, interval-seconds)
+#   lifesteal     kills heal the killer (heal-hearts)
+#   lightning-show  harmless lightning strikes on an interval (interval-seconds)
+#   rule          changes a rule (cancel-fall-damage)
+#
+# Timing and the minimum player count are set under "events" in config.yml.
+
 events:
   double-coins:
     type: double-coins
@@ -11,196 +25,10 @@ events:
 
   triple-coins:
     type: double-coins
-    display: "&eTriple Coins"
-    description: "Earn triple coins from kills and assists!"
+    display: "&6&lTriple Coins"
+    description: "All coin rewards are tripled!"
     duration-seconds: 60
     multiplier: 3.0
-
-  low-gravity:
-    type: potion
-    display: "&bLow Gravity"
-    description: "Jump higher and take no fall damage!"
-    duration-seconds: 60
-    effect: JUMP
-    amplifier: 3
-    cancel-fall-damage: true
-
-  speed-frenzy:
-    type: potion
-    display: "&eSpeed Frenzy"
-    description: "Everyone moves faster!"
-    duration-seconds: 60
-    effect: SPEED
-    amplifier: 1
-
-  super-speed:
-    type: potion
-    display: "&eSuper Speed"
-    description: "Extreme movement speed for everyone!"
-    duration-seconds: 45
-    effect: SPEED
-    amplifier: 2
-
-  jump-mania:
-    type: potion
-    display: "&aJump Mania"
-    description: "Reach new heights with Jump Boost!"
-    duration-seconds: 60
-    effect: JUMP
-    amplifier: 2
-    cancel-fall-damage: true
-
-  haste-rush:
-    type: potion
-    display: "&6Haste Rush"
-    description: "Break and place blocks with haste!"
-    duration-seconds: 60
-    effect: FAST_DIGGING
-    amplifier: 1
-
-  strength-mode:
-    type: potion
-    display: "&cStrength Mode"
-    description: "Melee hits become much stronger!"
-    duration-seconds: 45
-    effect: INCREASE_DAMAGE
-    amplifier: 0
-
-  resistance:
-    type: potion
-    display: "&7Iron Body"
-    description: "Everyone receives damage resistance!"
-    duration-seconds: 60
-    effect: DAMAGE_RESISTANCE
-    amplifier: 0
-
-  regeneration:
-    type: potion
-    display: "&dRegeneration"
-    description: "Slowly regenerate health while fighting!"
-    duration-seconds: 45
-    effect: REGENERATION
-    amplifier: 0
-
-  fireproof:
-    type: potion
-    display: "&6Fireproof"
-    description: "Fire and lava will not burn you!"
-    duration-seconds: 60
-    effect: FIRE_RESISTANCE
-    amplifier: 0
-
-  water-breathing:
-    type: potion
-    display: "&bDeep Diver"
-    description: "Breathe underwater!"
-    duration-seconds: 60
-    effect: WATER_BREATHING
-    amplifier: 0
-
-  night-vision:
-    type: potion
-    display: "&9Night Vision"
-    description: "See clearly in every corner!"
-    duration-seconds: 60
-    effect: NIGHT_VISION
-    amplifier: 0
-
-  invisibility:
-    type: potion
-    display: "&8Invisible Rush"
-    description: "Everyone becomes invisible for a short time!"
-    duration-seconds: 35
-    effect: INVISIBILITY
-    amplifier: 0
-
-  absorption:
-    type: potion
-    display: "&eExtra Hearts"
-    description: "Gain temporary absorption hearts!"
-    duration-seconds: 60
-    effect: ABSORPTION
-    amplifier: 1
-
-  health-boost:
-    type: potion
-    display: "&cHealth Boost"
-    description: "Everyone gets extra maximum health!"
-    duration-seconds: 60
-    effect: HEALTH_BOOST
-    amplifier: 1
-
-  slowness:
-    type: potion
-    display: "&7Slow Motion"
-    description: "Movement speed is reduced for everyone!"
-    duration-seconds: 45
-    effect: SLOW
-    amplifier: 0
-
-  weakness:
-    type: potion
-    display: "&8Weakness"
-    description: "Melee damage is reduced for everyone!"
-    duration-seconds: 45
-    effect: WEAKNESS
-    amplifier: 0
-
-  poison-storm:
-    type: potion
-    display: "&2Poison Storm"
-    description: "A dangerous poison challenge begins!"
-    duration-seconds: 25
-    effect: POISON
-    amplifier: 0
-
-  wither-rush:
-    type: potion
-    display: "&8Wither Rush"
-    description: "Survive the wither effect while fighting!"
-    duration-seconds: 18
-    effect: WITHER
-    amplifier: 0
-
-  blindness:
-    type: potion
-    display: "&8Blackout"
-    description: "Visibility is limited for everyone!"
-    duration-seconds: 20
-    effect: BLINDNESS
-    amplifier: 0
-
-  confusion:
-    type: potion
-    display: "&5Confusion"
-    description: "The world gets disorienting!"
-    duration-seconds: 30
-    effect: CONFUSION
-    amplifier: 0
-
-  hunger:
-    type: potion
-    display: "&6Hunger Games"
-    description: "Keep moving while hunger drains!"
-    duration-seconds: 40
-    effect: HUNGER
-    amplifier: 0
-
-  mining-fatigue:
-    type: potion
-    display: "&7Heavy Hands"
-    description: "Mining fatigue slows block work!"
-    duration-seconds: 45
-    effect: SLOW_DIGGING
-    amplifier: 0
-
-  saturation:
-    type: potion
-    display: "&aSaturation"
-    description: "Keep your hunger topped up!"
-    duration-seconds: 45
-    effect: SATURATION
-    amplifier: 0
 
   bounty-hunt:
     type: bounty
@@ -212,6 +40,219 @@ events:
   mega-bounty:
     type: bounty
     display: "&4Mega Bounty"
-    description: "A huge reward is placed on one player!"
-    duration-seconds: 90
+    description: "A huge reward is on one player's head!"
+    duration-seconds: 120
     bounty-coins: 300
+
+  low-gravity:
+    type: potion
+    display: "&bLow Gravity"
+    description: "Jump higher, fall without damage!"
+    duration-seconds: 60
+    effect: JUMP
+    amplifier: 2
+    cancel-fall-damage: true
+
+  moon-jump:
+    type: potion
+    display: "&3Moon Jump"
+    description: "Massive jumps, no fall damage!"
+    duration-seconds: 45
+    effect: JUMP
+    amplifier: 4
+    cancel-fall-damage: true
+
+  speed-frenzy:
+    type: potion
+    display: "&eSpeed Frenzy"
+    description: "Everyone is faster!"
+    duration-seconds: 60
+    effect: SPEED
+    amplifier: 1
+
+  hyper-speed:
+    type: potion
+    display: "&6Hyper Speed"
+    description: "Blazing fast movement!"
+    duration-seconds: 45
+    effect: SPEED
+    amplifier: 3
+
+  strength-surge:
+    type: potion
+    display: "&cStrength Surge"
+    description: "Everyone hits harder!"
+    duration-seconds: 60
+    effect: INCREASE_DAMAGE
+    amplifier: 0
+
+  iron-skin:
+    type: potion
+    display: "&7Iron Skin"
+    description: "Everyone takes less damage!"
+    duration-seconds: 60
+    effect: DAMAGE_RESISTANCE
+    amplifier: 0
+
+  regen-rush:
+    type: potion
+    display: "&dRegeneration Rush"
+    description: "Health comes back fast!"
+    duration-seconds: 60
+    effect: REGENERATION
+    amplifier: 1
+
+  haste-mode:
+    type: potion
+    display: "&eHaste Mode"
+    description: "Mine and break blocks quickly!"
+    duration-seconds: 60
+    effect: FAST_DIGGING
+    amplifier: 2
+
+  ghost-mode:
+    type: potion
+    display: "&fGhost Mode"
+    description: "Everyone is invisible!"
+    duration-seconds: 60
+    effect: INVISIBILITY
+    amplifier: 0
+
+  night-vision:
+    type: potion
+    display: "&9Night Vision"
+    description: "See clearly everywhere!"
+    duration-seconds: 90
+    effect: NIGHT_VISION
+    amplifier: 0
+
+  fire-proof:
+    type: potion
+    display: "&6Fire Proof"
+    description: "Immune to fire and lava!"
+    duration-seconds: 90
+    effect: FIRE_RESISTANCE
+    amplifier: 0
+
+  golden-hearts:
+    type: potion
+    display: "&eGolden Hearts"
+    description: "Extra absorption hearts!"
+    duration-seconds: 60
+    effect: ABSORPTION
+    amplifier: 2
+
+  health-boost:
+    type: potion
+    display: "&cHealth Boost"
+    description: "More maximum health!"
+    duration-seconds: 60
+    effect: HEALTH_BOOST
+    amplifier: 2
+
+  slow-motion:
+    type: potion
+    display: "&8Slow Motion"
+    description: "Everyone moves slowly!"
+    duration-seconds: 40
+    effect: SLOW
+    amplifier: 0
+
+  heal-all:
+    type: gift
+    display: "&aFull Heal"
+    description: "Everyone is fully healed!"
+    duration-seconds: 10
+    heal: true
+
+  golden-apple-rain:
+    type: gift
+    display: "&6Golden Apple Rain"
+    description: "Free golden apples for everyone!"
+    duration-seconds: 10
+    items:
+      0: { material: GOLDEN_APPLE, amount: 3 }
+
+  block-drop:
+    type: gift
+    display: "&eBlock Drop"
+    description: "Free building blocks for everyone!"
+    duration-seconds: 10
+    items:
+      0: { material: SANDSTONE, amount: 64 }
+
+  arrow-rain:
+    type: gift
+    display: "&bArrow Rain"
+    description: "A bow and arrows for everyone!"
+    duration-seconds: 10
+    items:
+      0: { material: BOW, amount: 1, name: "&fEvent Bow" }
+      1: { material: ARROW, amount: 32 }
+
+  pearl-party:
+    type: gift
+    display: "&5Pearl Party"
+    description: "Free ender pearls for everyone!"
+    duration-seconds: 10
+    items:
+      0: { material: ENDER_PEARL, amount: 2 }
+
+  web-party:
+    type: gift
+    display: "&fWeb Party"
+    description: "Free cobwebs for everyone!"
+    duration-seconds: 10
+    items:
+      0: { material: WEB, amount: 8 }
+
+  coin-rain:
+    type: coin-rain
+    display: "&6Coin Rain"
+    description: "Coins fall from the sky!"
+    duration-seconds: 60
+    coins: 25
+    interval-seconds: 10
+
+  kill-reward:
+    type: kill-reward
+    display: "&eKill Frenzy"
+    description: "Every kill pays bonus coins!"
+    duration-seconds: 90
+    bonus-coins: 15
+
+  rating-boost:
+    type: rating-boost
+    display: "&bRating Boost"
+    description: "Rating from kills is doubled!"
+    duration-seconds: 90
+    multiplier: 2.0
+
+  heal-pulse:
+    type: heal-pulse
+    display: "&dHeal Pulse"
+    description: "Everyone is healed every few seconds!"
+    duration-seconds: 45
+    heal-hearts: 3
+    interval-seconds: 10
+
+  lifesteal:
+    type: lifesteal
+    display: "&4Lifesteal"
+    description: "Kills heal you!"
+    duration-seconds: 60
+    heal-hearts: 3
+
+  lightning-show:
+    type: lightning-show
+    display: "&eLightning Show"
+    description: "Watch the sky!"
+    duration-seconds: 30
+    interval-seconds: 4
+
+  no-fall-damage:
+    type: rule
+    display: "&fFeather Fall"
+    description: "Fall damage is turned off!"
+    duration-seconds: 60
+    cancel-fall-damage: true

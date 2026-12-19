@@ -168,7 +168,7 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
         for (int i = 0; i < entries.size(); i++) {
             TopEntry entry = entries.get(i);
             plugin.messages().send(sender, "top.entry", "position", String.valueOf(i + 1),
-                    "player", (entry.uuid() == null ? "" : plugin.ranks().prefixFor(entry.uuid())) + entry.name(), "value", stat.format(entry.value()));
+                    "player", entry.name(), "value", stat.format(entry.value()));
         }
     }
 

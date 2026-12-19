@@ -1,8 +1,6 @@
 package james.cyflixel.buildffa.command;
 
 import james.cyflixel.buildffa.BuildFFAPlugin;
-import james.cyflixel.buildffa.gui.admin.AdminMenu;
-import org.bukkit.entity.Player;
 import james.cyflixel.buildffa.util.Suggestions;
 import james.cyflixel.buildffa.util.Text;
 import org.bukkit.command.Command;
@@ -45,9 +43,8 @@ public final class CommandRouter implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (args.length == 0) {
-            if (sender instanceof Player) new AdminMenu(plugin, (Player) sender).open();
-            else help.show(sender, root, command.getName(), 1);
+        if (args.length == 0 && sender instanceof org.bukkit.entity.Player) {
+            new james.cyflixel.buildffa.gui.AdminMenu(plugin, (org.bukkit.entity.Player) sender).open();
             return true;
         }
 
@@ -61,12 +58,19 @@ public final class CommandRouter implements CommandExecutor, TabCompleter {
                 help.show(sender, node, path.toString(), 1);
                 return true;
             }
-            if ("help".equalsIgnoreCase(args[index]) || "?".equalsIgnoreCase(args[index])) {
-                int page = index + 1 < args.length ? parsePage(args[index + 1]) : 1;
+            CommandNode next = node.find(args[index]);
+            if (next == null && (args[index].equalsIgnoreCase("help") || args[index].equals("?"))) {
+                int page = 1;
+                if (index + 1 < args.length) {
+                    try {
+                        page = Integer.parseInt(args[index + 1]);
+                    } catch (NumberFormatException ignored) {
+                        page = 1;
+                    }
+                }
                 help.show(sender, node, path.toString(), page);
                 return true;
             }
-            CommandNode next = node.find(args[index]);
             if (next == null || !next.canUse(sender)) {
                 unknownSubcommand(sender, node, path.toString(), args[index]);
                 return true;
@@ -87,11 +91,6 @@ public final class CommandRouter implements CommandExecutor, TabCompleter {
             sender.sendMessage(e.getMessage());
         }
         return true;
-    }
-
-    private int parsePage(String value) {
-        try { return Math.max(1, Integer.parseInt(value)); }
-        catch (NumberFormatException ignored) { return 1; }
     }
 
     private void unknownSubcommand(CommandSender sender, CommandNode node, String path, String input) {

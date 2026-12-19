@@ -134,19 +134,6 @@ public final class PlaceholderService {
                 return profile == null ? "0" : String.valueOf(profile.rating());
             case "rank":
                 return profile == null ? Rank.NEWBIE.display() : Rank.fromRating(profile.rating()).display();
-            case "rank_prefix": {
-                Player online = Bukkit.getPlayer(player.getUniqueId());
-                return online == null ? plugin.ranks().prefix(player.getUniqueId()) : plugin.ranks().prefix(online);
-            }
-            case "rank_name": {
-                Player online = Bukkit.getPlayer(player.getUniqueId());
-                return online == null ? plugin.ranks().display(player.getUniqueId()) : plugin.ranks().display(online);
-            }
-            case "rank_format": {
-                Player online = Bukkit.getPlayer(player.getUniqueId());
-                String prefix = online == null ? plugin.ranks().prefix(player.getUniqueId()) : plugin.ranks().prefix(online);
-                return prefix + player.getName();
-            }
             case "kdr":
                 return profile == null ? "0.00" : Text.ratio(profile.kdr());
             case "blocks_placed":
@@ -175,11 +162,6 @@ public final class PlaceholderService {
         return kit == null ? NONE : Text.color(kit.display());
     }
 
-    private String rankedName(TopEntry entry) {
-        String prefix = entry.uuid() == null ? "" : plugin.ranks().prefixFor(entry.uuid());
-        return prefix + entry.name();
-    }
-
     /** {@code top_<stat>_<position>} with an optional {@code _name} or {@code _value} suffix. */
     private String top(String key) {
         String[] parts = key.split("_");
@@ -200,11 +182,11 @@ public final class PlaceholderService {
         TopEntry entry = plugin.leaderboards().at(stat, position);
         switch (part) {
             case "name":
-                return entry == null ? NONE : rankedName(entry);
+                return entry == null ? NONE : entry.name();
             case "value":
                 return entry == null ? "0" : stat.format(entry.value());
             case "":
-                return entry == null ? NONE : rankedName(entry) + " - " + stat.format(entry.value());
+                return entry == null ? NONE : entry.name() + " - " + stat.format(entry.value());
             default:
                 return null;
         }

@@ -86,6 +86,22 @@ public final class EventManager {
                 return new DoubleCoinsEvent(plugin, id, s);
             case "potion":
                 return new PotionEvent(plugin, id, s);
+            case "gift":
+                return new GiftEvent(plugin, id, s);
+            case "coin-rain":
+                return new CoinRainEvent(plugin, id, s);
+            case "kill-reward":
+                return new KillRewardEvent(plugin, id, s);
+            case "rating-boost":
+                return new RatingBoostEvent(plugin, id, s);
+            case "heal-pulse":
+                return new HealPulseEvent(plugin, id, s);
+            case "lifesteal":
+                return new LifestealEvent(plugin, id, s);
+            case "lightning-show":
+                return new LightningShowEvent(plugin, id, s);
+            case "rule":
+                return new RuleEvent(plugin, id, s);
             case "bounty":
                 return new BountyHuntEvent(plugin, id, s);
             default:
@@ -180,6 +196,10 @@ public final class EventManager {
 
     public double coinMultiplier() {
         return active == null ? 1.0 : active.coinMultiplier();
+    }
+
+    public double ratingMultiplier() {
+        return active == null ? 1.0 : active.ratingMultiplier();
     }
 
     public boolean cancelsFallDamage() {

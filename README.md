@@ -35,11 +35,8 @@ cosmetics, map rotation with player voting, and timed random events.
 
 **Server features**
 - Multiple arenas, rotated on a timer in `RANDOM`, `ORDERED` or `VOTE` mode
-- Imported world folders and ZIPs are used as block templates and pasted into a selected cuboid in the existing lobby/game world; the plugin does not send players to a separate playable map world
-- Template pasting copies blocks and supported block-state data only. It does not copy, remove or respawn entities, so Citizens NPCs and hologram armor stands in the destination world stay in place
-- POS1/POS2 region selection, a destination paste origin, automatic first spawn, custom spawn points and a configurable jump-kit release height
 - Map vote with clickable chat options and a menu
-- 25+ configurable timed events, including coin multipliers, bounties and potion challenges
+- Random events: double coins, low gravity, speed frenzy and a bounty hunt
 - Per-player sidebar with an animated title, driven by `scoreboard.yml`
 - PlaceholderAPI expansion with player, server and leaderboard placeholders
 - Rating-based divisions from Newbie through Ruby, with an Elo-style rating change on kills
@@ -67,10 +64,7 @@ mvn clean package
 ```
 
 The plugin jar is written to `target/buildffa.jar`. Unit tests run as part of the
-build; to run only the tests use `mvn test`. From IntelliJ IDEA's PowerShell
-Terminal, `.\BUILD.ps1` also removes the two retired POS1/POS2 listener source
-files that can remain when an older version is extracted over the project, then
-runs `mvn clean package`.
+build; to run only the tests use `mvn test`.
 
 The repository also contains a GitHub Actions workflow
 (`.github/workflows/build.yml`) that runs the same build on every push and
@@ -83,32 +77,34 @@ local Maven installation.
 2. Start the server once. The plugin creates its files in `plugins/BuildFFA`.
 3. Set up an arena (below), then restart or run `/buildffa reload`.
 
-## Setting up maps
+## Setting up an arena
 
-New imports are **in-place map templates**. Players stay in the existing world that is active when the map is imported; the imported world is only a source for copying blocks. This keeps the server's existing Citizens NPCs and holograms in the destination world. Entity data is not copied or deleted.
+An arena is a loaded world plus one or more spawn points. Stand in the world and run:
 
-1. Put an extracted Minecraft world folder (it must contain `level.dat`) or a `.zip` archive directly inside `plugins/BuildFFA/maps/`.
-2. Join the existing lobby/game world with `buildffa.admin` and run `/buildffa`.
-3. Choose **Import a map**, then click the folder or ZIP. The map editor opens.
-4. Click **Go to map template**. Stand at one corner of the arena and click **Set Template POS1**. Stand at the opposite corner and click **Set Template POS2**. This source cuboid includes air blocks, so select only the part of the template that should replace the destination.
-5. Click **Go to destination world**. Stand at the first block position where the copied region should begin, then click **Set paste origin**.
-6. Click **Paste map into this world**. The blocks are copied into the existing destination world in small batches. The selected area is replaced, but entities are not touched. A first spawn is generated automatically.
-7. Adjust the spawn with **Set spawn here**, add extra spawn points with **Add another spawn**, or use **Set region center as spawn**. The pasted cuboid defines the map's horizontal play footprint; players can build upward within the configured maximum build height.
-8. Click **Set as active map** when ready.
+```
+/buildffa arena create mapname
+/buildffa arena addspawn mapname        (repeat for each spawn point)
+/buildffa arena setvoid mapname 40      (players below this Y die)
+/buildffa arena setheight mapname 120   (highest Y players may build at)
+/buildffa arena setname mapname &aMap Name
+/buildffa arena seticon mapname SANDSTONE
+```
 
-The map editor also includes **Set jump platform here** and **Set kit release height**. Players wait on the configured platform without a kit and receive their selected kit when they fall downward through the configured Y level. Set the release Y below the platform Y. Use **Disable jump start** to return to immediate kit delivery.
+For custom maps, copy each extracted world folder (it must contain `level.dat`) into
+`plugins/BuildFFA/maps/`, then run `/buildffa map import <id> <folder>`. The plugin
+copies it into the server world container and loads it. Add spawn points as above.
 
-The imported source world is stored with a `buildffa-template-` name for future map rotations. It is not the player arena. The plugin only changes blocks inside the selected paste cuboid; avoid selecting the lobby's NPC/hologram structure itself. NPC and hologram entities remain untouched, but blocks inside the chosen cuboid are intentionally replaced.
+For the jump-start mode, stand at the centre of the elevated launch platform and run
+`/buildffa arena setplatform <id>`, then configure a lower kit-release threshold with
+`/buildffa arena setrelease <id> <y>`. Players wait on the platform without gear and
+receive their selected kit as they fall below that Y level.
 
-The **Manage maps** menu lets staff reopen the editor, rename maps, adjust spawns and heights, configure the jump start, activate maps, or delete an arena entry. The template world folder is deliberately left on disk when an arena entry is deleted.
+Place each leaderboard hologram by standing at its desired top line and running
+`/buildffa hologram set kills`, `rating`, or `killstreak`.
 
-`/buildffa` opens the admin dashboard. It includes map importing and editing, map rotation, the event manager, and the rank manager. Nested help is available with `/buildffa arena help [page]` and `/buildffa map help [page]`.
-
-For command-based setup, an arena can still be created in an already-loaded world with `/buildffa arena create <id> [world]`, and spawn points can be added with `/buildffa arena addspawn <id>`. Imported maps can also be loaded with `/buildffa map import <folder-or-zip-name>` after placing the source inside `plugins/BuildFFA/maps/`.
-
-Place each leaderboard hologram by standing at its desired top line and running `/buildffa hologram set kills`, `rating`, `killstreak`, or `division`.
-
-The first arena that becomes playable is activated automatically. Add a second one and the rotation starts. To edit a map while the server is running, use `/build`: blocks placed in build mode stay.
+The first arena that becomes playable is activated automatically. Add a second
+one and the rotation starts. To edit a map while the server is running, use
+`/build`: blocks placed in build mode stay.
 
 ## Configuration
 
@@ -116,13 +112,12 @@ The first arena that becomes playable is activated automatically. Add a second o
 |------|---------|
 | `config.yml` | Block decay, combat, rewards, rotation, events, sounds |
 | `messages.yml` | Every player-facing message and the admin help layout |
-| `kits.yml` | 25 kits: items by slot, armour, effects, price, permission |
+| `kits.yml` | Kits: items by slot, armour, effects, price, permission |
 | `shop.yml` | Coin shop entries |
 | `cosmetics.yml` | Kill effects and trails |
-| `events.yml` | 27 timed events and their settings |
+| `events.yml` | Random events and their settings |
 | `scoreboard.yml` | Sidebar title frames and lines |
 | `holograms.yml` | Locations for floating top-10 displays |
-| `ranks.yml` | Custom rank prefixes, permission ranks and player assignments |
 | `arenas.yml` | Written by the plugin; edit through `/buildffa arena` |
 | `data.db` | Player data (SQLite) |
 
@@ -147,8 +142,7 @@ older version keep working after an update. `/buildffa reload` re-reads all of t
 ### Staff commands
 
 All staff commands live under `/buildffa` (alias `/bffa`) and need `buildffa.admin`.
-Run `/buildffa` to open the visual dashboard, or use `/buildffa help [page]` for
-command reference.
+`/buildffa help [page]` lists them for the sender.
 
 | Command | Description |
 |---------|-------------|
@@ -157,19 +151,18 @@ command reference.
 | `arena list` / `arena info <id>` | Inspect arenas |
 | `arena addspawn <id>` / `arena clearspawns <id>` | Manage spawn points |
 | `arena setvoid <id> [y]` / `arena setheight <id> [y]` | Vertical limits |
-| `arena setname <id> <name...>` / `arena seticon <id> <material>` | Change arena display name and vote icon |
-| `map import <source>` | Import a folder or ZIP from `plugins/BuildFFA/maps/` |
-| `hologram set <kills\|rating\|killstreak\|division>` | Place a floating top-10 hologram at your location |
+| `arena setplatform <id>` / `arena setrelease <id> <y>` | Jump-start and kit release height |
+| `map import <id> <folder>` | Import a world folder from `plugins/BuildFFA/maps/` |
+| `hologram set <kills\|rating\|killstreak>` | Place a floating top-10 hologram at your location |
+| `arena setname <id> <name...>` / `arena seticon <id> <material>` | Display name and icon |
 | `arena tp <id>` | Teleport to a spawn |
 | `map set <arena>` / `map next` | Change map now |
 | `map vote` / `map cancelvote` / `map timer <seconds>` | Control the rotation |
 | `event list` / `event start <event>` / `event random` / `event stop` | Events |
-| `rank list` / `rank add <id> <display> <prefix...>` / `rank set <player> <rank|none>` / `rank remove <id>` | Rank prefixes |
 | `coins give\|take\|set <player> <amount>` | Edit balances |
 | `stats set <player> <stat> <value>` / `stats reset <player>` | Edit statistics |
 | `kit list` / `kit give\|unlock\|lock <player> <kit>` | Kits |
 | `cosmetic list` / `cosmetic unlock\|lock <player> <cosmetic>` | Cosmetics |
-| `menu` (`gui`, `panel`) | Open the admin dashboard |
 | `build [player]` | Toggle build mode |
 | `clearblocks` | Remove every temporary block now |
 | `save` | Flush player data and refresh the leaderboards |
@@ -186,7 +179,6 @@ Commands that edit player data need the target to be online.
 | `buildffa.build` | op | Toggle build mode for yourself |
 | `buildffa.build.others` | op | Toggle build mode for other players |
 | `buildffa.rank.ruby` | false | Ruby Guardian kit also unlocks automatically at 35,000 rating |
-| `buildffa.rank.owner`, `buildffa.rank.admin`, `buildffa.rank.moderator`, `buildffa.rank.vip` | false | Optional permission-based rank prefixes from `ranks.yml` |
 | *(custom)* | | A kit or cosmetic can name its own permission in its config |
 
 ## Placeholders
@@ -200,7 +192,6 @@ Available as `%buildffa_<name>%` in PlaceholderAPI and in `scoreboard.yml`.
 | `kdr` | Kill/death ratio |
 | `killstreak`, `best_killstreak` | Current and best streak |
 | `rating`, `rank` | Lifetime rating and current division |
-| `rank_prefix`, `rank_name`, `rank_format` | Configured server rank prefix, display name and prefixed player name |
 | `kit` | Selected kit |
 | `build_mode`, `build_mode_status` | `true`/`false`, or a coloured ON/OFF |
 | `spawn_protected` | `true`/`false` |
@@ -212,12 +203,6 @@ Available as `%buildffa_<name>%` in PlaceholderAPI and in `scoreboard.yml`.
 | `coin_multiplier` | Current coin multiplier |
 | `date` | Current date, `dd/MM/yy` |
 | `top_<stat>_<n>_name`, `top_<stat>_<n>_value`, `top_<stat>_<n>` | Leaderboard entry `n` (1 and up); `<stat>` is `kills`, `deaths`, `assists`, `coins`, `killstreak`, `rating` or `kdr` |
-
-Rank prefixes also appear on BuildFFA leaderboard placeholders and holograms.
-For a TAB plugin, use `%buildffa_rank_prefix%` as the group's `tabprefix`/`tagprefix`,
-or `%buildffa_rank_format%` where you need the complete prefixed player name.
-PlaceholderAPI is required for those external TAB placeholders. Chat prefixes are
-applied automatically.
 
 ## Project layout
 
@@ -271,10 +256,9 @@ No license has been chosen yet. Until one is added, all rights are reserved.
 
 ## Expanded kit selector and preview
 
-The default `kits.yml` includes 25 kits: Starter, Builder, Archer, Tank, Champion,
-Knight, Scout, Ruby Guardian, Assassin, Berserker, Miner, Ninja, Pyro, Frost,
-Demolisher, Medic, Enderman, Fisherman, Gladiator, Phantom, Viper, Paladin,
-Engineer, Samurai and Trapper.
+The default `kits.yml` now includes 20 example kits: Starter, Builder, Archer, Tank,
+Champion, Knight, Scout, Ruby Guardian, Assassin, Berserker, Miner, Ninja,
+Pyromancer, Frost, Demolisher, Medic, Enderman, Fisherman, Gladiator and Phantom.
 
 - `/kits` opens a paginated selector (14 kits per page).
 - Left-click selects an unlocked kit or purchases a coin-priced kit.
@@ -285,6 +269,16 @@ Engineer, Samurai and Trapper.
 - Edit kit definitions, prices, permissions, armour, items, enchantments and potion effects in
   `plugins/BuildFFA/kits.yml`, then run `/buildffa reload` (or the configured reload command).
 
+
+## Platform setup (jump-start)
+
+1. Stand at one corner and run `/buildffa pos1`, or get the gold-axe selection wand with `/buildffa wand` and left-click a block.
+2. Set the opposite corner with `/buildffa pos2`, or right-click it with the wand.
+3. Save the protected cuboid with `/buildffa setplatform <arena-id>`.
+4. Set the height at which players receive their kit with `/buildffa arena setrelease <arena-id> <y>`. The release Y must be below the platform.
+5. Use `/buildffa arena clearplatform <arena-id>` to remove the region.
+
+The selection and saved platform are admin-only. The selected cuboid is protected from normal block placement and breaking and is persisted in `arenas.yml`.
 
 ## Kit editor
 

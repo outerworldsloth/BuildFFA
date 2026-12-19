@@ -61,7 +61,7 @@ public final class CombatService {
         // Elo-style lifetime rating: reward defeating stronger opponents.
         PlayerProfile victimProfile = plugin.profiles().require(victim);
         int delta = Math.max(8, Math.min(32, 24 + (victimProfile.rating() - profile.rating()) / 100));
-        profile.adjustRating(delta);
+        profile.adjustRating((int) Math.round(delta * plugin.events().ratingMultiplier()));
         victimProfile.adjustRating(-delta);
         int streak = profile.killstreak();
 

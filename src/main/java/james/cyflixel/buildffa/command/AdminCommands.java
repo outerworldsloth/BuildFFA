@@ -3,11 +3,10 @@ package james.cyflixel.buildffa.command;
 import james.cyflixel.buildffa.BuildFFAPlugin;
 import james.cyflixel.buildffa.arena.Arena;
 import james.cyflixel.buildffa.arena.ArenaManager;
+import james.cyflixel.buildffa.arena.MapImporter;
 import james.cyflixel.buildffa.arena.SpawnPoint;
 import james.cyflixel.buildffa.config.Messages;
 import james.cyflixel.buildffa.event.FfaEvent;
-import james.cyflixel.buildffa.gui.admin.AdminMenu;
-import james.cyflixel.buildffa.gui.admin.ArenaEditMenu;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -21,7 +20,7 @@ import java.util.Locale;
 import java.io.File;
 import java.util.function.Supplier;
 
-/** General administration: help, reload, arenas, map rotation and events. */
+/** General administration: menu, reload, maps, map rotation and events. */
 public final class AdminCommands {
 
     private static final String ID_PATTERN = "[a-z0-9_-]{1,24}";
@@ -75,14 +74,13 @@ public final class AdminCommands {
             m.send(ctx.sender(), "admin.blocks-cleared", "count", String.valueOf(count));
         }));
 
-        root.add(CommandNode.leaf("menu", "", "Open the visual admin menu", ctx -> {
-            new AdminMenu(plugin, ctx.player()).open();
-        }).aliases("gui", "panel"));
+        root.add(CommandNode.leaf("menu", "", "Open the admin menu", ctx -> {
+            new james.cyflixel.buildffa.gui.AdminMenu(plugin, ctx.player()).open();
+        }));
 
         root.add(arenaGroup(plugin));
         root.add(mapGroup(plugin));
         root.add(eventGroup(plugin));
-        root.add(rankGroup(plugin));
         root.add(hologramGroup(plugin));
     }
 
@@ -99,26 +97,6 @@ public final class AdminCommands {
         };
 
         CommandNode group = CommandNode.group("arena", "Manage arenas");
-
-        group.add(CommandNode.leaf("create", "<id> [world]", "Create an arena in a world", ctx -> {
-            ctx.require(1);
-            String id = ctx.arg(0).toLowerCase(Locale.ROOT);
-            if (!id.matches(ID_PATTERN)) {
-                throw new CommandException(m.get("arena.invalid-id"));
-            }
-            String world = ctx.size() > 1 ? ctx.arg(1) : ctx.player().getWorld().getName();
-            if (Bukkit.getWorld(world) == null) {
-                List<String> worlds = new ArrayList<>();
-                for (World w : Bukkit.getWorlds()) {
-                    worlds.add(w.getName());
-                }
-                throw ctx.unknown("world", world, worlds);
-            }
-            if (arenas.create(id, world) == null) {
-                throw new CommandException(m.get("arena.exists", "arena", id));
-            }
-            m.send(ctx.sender(), "arena.created", "arena", id, "world", world);
-        }));
 
         group.add(CommandNode.leaf("delete", "<id>", "Delete an arena", ctx -> {
             ctx.require(1);
@@ -178,6 +156,22 @@ public final class AdminCommands {
             m.send(ctx.sender(), "arena.spawns-cleared", "arena", arena.id());
         }).completer(Completers.first(ids)));
 
+        group.add(CommandNode.leaf("setspawn", "<id>", "Set the spawn of a map to your position", ctx -> {
+            ctx.require(1);
+            Player player = ctx.player();
+            Arena arena = ctx.arena(0);
+            if (!player.getWorld().getName().equals(arena.worldName())) {
+                throw new CommandException(m.get("arena.wrong-world", "world", arena.worldName()));
+            }
+            arena.clearSpawns();
+            arena.addSpawn(SpawnPoint.of(player.getLocation()));
+            if (arenas.current() == null) {
+                arenas.setCurrent(arena);
+            }
+            arenas.save();
+            m.send(ctx.sender(), "arena.spawn-set", "arena", arena.id());
+        }).completer(Completers.first(ids)));
+
         group.add(CommandNode.leaf("setvoid", "<id> [y]", "Set the height below which players die", ctx -> {
             ctx.require(1);
             Arena arena = ctx.arena(0);
@@ -194,13 +188,13 @@ public final class AdminCommands {
             m.send(ctx.sender(), "arena.height-set", "arena", arena.id(), "y", String.valueOf(arena.maxBuildY()));
         }).completer(Completers.first(ids)));
 
-        group.add(CommandNode.leaf("setname", "<id> <name...>", "Set the display name of an arena", ctx -> {
+        group.add(CommandNode.leaf("rename", "<id> <name...>", "Change the name of a map", ctx -> {
             ctx.require(2);
             Arena arena = ctx.arena(0);
             arena.setDisplayName(ctx.rest(1));
             arenas.save();
             m.send(ctx.sender(), "arena.name-set", "arena", arena.id(), "name", arena.displayName());
-        }).completer(Completers.first(ids)));
+        }).aliases("setname").completer(Completers.first(ids)));
 
         group.add(CommandNode.leaf("seticon", "<id> <material>", "Set the icon shown in the map vote", ctx -> {
             ctx.require(2);
@@ -238,19 +232,35 @@ public final class AdminCommands {
         final Messages m = plugin.messages();
         CommandNode group = CommandNode.group("map", "Control the active map and rotation");
 
-        group.add(CommandNode.leaf("import", "<source>", "Import a folder or ZIP from plugins/BuildFFA/maps", ctx -> {
+        group.add(CommandNode.leaf("import", "<zip or folder> [id]", "Import a map from plugins/BuildFFA/maps", ctx -> {
             ctx.require(1);
-            final Player player = ctx.player();
-            File source = new File(new File(plugin.getDataFolder(), "maps"), ctx.arg(0));
-            plugin.mapImporter().importAsync(player, source, arena -> {
-                player.sendMessage("§aMap template imported: §f" + arena.displayName()
-                        + "§a. Use the editor to select POS1/POS2 and paste it into the existing world.");
-                new ArenaEditMenu(plugin, player, arena.id()).open();
-            }, error -> player.sendMessage("§c" + error));
+            final Player sender = ctx.sender() instanceof Player ? (Player) ctx.sender() : null;
+            File source = plugin.importer().find(ctx.arg(0));
+            if (source == null) {
+                throw new CommandException(m.get("gui.import.empty"));
+            }
+            String id = (ctx.size() > 1 ? ctx.arg(1) : MapImporter.idFor(source)).toLowerCase(Locale.ROOT);
+            if (!id.matches(ID_PATTERN)) {
+                throw new CommandException(m.get("arena.invalid-id"));
+            }
+            if (plugin.arenas().get(id) != null) {
+                throw new CommandException(m.get("gui.import.exists", "arena", id));
+            }
+            final org.bukkit.command.CommandSender who = ctx.sender();
+            m.send(who, "gui.import.done", "name", source.getName());
+            plugin.importer().importMap(source, id, arena -> {
+                m.send(who, "arena.created", "arena", arena.id());
+                if (sender != null && sender.isOnline() && arena.world() != null) {
+                    sender.teleport(arena.world().getSpawnLocation().add(0.5, 0, 0.5));
+                }
+            }, reason -> m.send(who, "gui.import.failed", "reason", reason));
         }).completer(Completers.first(new Supplier<Collection<String>>() {
-            @Override public Collection<String> get() {
+            @Override
+            public Collection<String> get() {
                 List<String> names = new ArrayList<>();
-                for (File file : plugin.mapImporter().availableSources()) names.add(file.getName());
+                for (File f : plugin.importer().available()) {
+                    names.add(f.getName());
+                }
                 return names;
             }
         })));
@@ -288,7 +298,7 @@ public final class AdminCommands {
             ctx.require(1);
             plugin.rotation().setSecondsRemaining(ctx.integer(0));
             m.send(ctx.sender(), "map.timer-set", "seconds", String.valueOf(plugin.rotation().secondsRemaining()),
-                    "unit", plugin.rotation().secondsRemaining() == 1 ? "second" : "seconds");
+                    "unit", james.cyflixel.buildffa.rotation.RotationService.unit(plugin.rotation().secondsRemaining()));
         }));
         return group;
     }
@@ -305,44 +315,6 @@ public final class AdminCommands {
             Player player = ctx.player();
             plugin.holograms().set(key, player.getLocation());
             ctx.sender().sendMessage("&aPlaced the " + key + " leaderboard hologram.".replace('&', '\u00a7'));
-        }));
-        return group;
-    }
-
-    // ---- ranks ----------------------------------------------------------
-
-    private static CommandNode rankGroup(final BuildFFAPlugin plugin) {
-        CommandNode group = CommandNode.group("rank", "Manage rank prefixes and player assignments");
-        group.add(CommandNode.leaf("list", "", "List configured ranks", ctx -> {
-            for (james.cyflixel.buildffa.rank.RankManager.RankEntry rank : plugin.ranks().all()) {
-                ctx.sender().sendMessage("§e" + rank.id + " §7- " + org.bukkit.ChatColor.translateAlternateColorCodes('&', rank.prefix)
-                        + " §8(priority " + rank.priority + ")");
-            }
-        }));
-        group.add(CommandNode.leaf("add", "<id> <display> <prefix...>", "Create a custom rank", ctx -> {
-            ctx.require(3);
-            try {
-                plugin.ranks().create(ctx.arg(0), ctx.arg(1), ctx.rest(2));
-                ctx.sender().sendMessage("§aCreated rank §f" + ctx.arg(0) + "§a.");
-            } catch (IllegalArgumentException ex) {
-                throw new CommandException("§c" + ex.getMessage());
-            }
-        }));
-        group.add(CommandNode.leaf("set", "<player> <rank|none>", "Assign a rank to an online player", ctx -> {
-            ctx.require(2);
-            Player target = ctx.onlinePlayer(0);
-            String rank = ctx.arg(1);
-            if (!"none".equalsIgnoreCase(rank) && plugin.ranks().get(rank) == null) {
-                throw ctx.unknown("rank", rank, plugin.ranks().all().stream()
-                        .map(entry -> entry.id).collect(java.util.stream.Collectors.toList()));
-            }
-            plugin.ranks().set(target, rank);
-            ctx.sender().sendMessage("§aUpdated rank for §f" + target.getName() + "§a.");
-        }));
-        group.add(CommandNode.leaf("remove", "<rank>", "Remove a custom rank", ctx -> {
-            ctx.require(1);
-            if (!plugin.ranks().remove(ctx.arg(0))) throw new CommandException("§cThat rank does not exist or is a built-in rank.");
-            ctx.sender().sendMessage("§aCustom rank removed.");
         }));
         return group;
     }

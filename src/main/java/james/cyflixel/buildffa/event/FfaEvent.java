@@ -73,4 +73,8 @@ public abstract class FfaEvent {
     public double coinMultiplier() {
         return 1.0;
     }
+
+    public double ratingMultiplier() {
+        return 1.0;
+    }
 }

@@ -1,7 +1,7 @@
 name: BuildFFA
 main: james.cyflixel.buildffa.BuildFFAPlugin
 version: ${project.version}
-description: Configurable BuildFFA minigame with in-place map templates, admin GUI, kits, ranks, map rotation and events.
+description: Block-decay free-for-all minigame with kits, a shop, cosmetics, map rotation and random events.
 authors: [Cyflixel]
 softdepend: [PlaceholderAPI]
 
@@ -56,17 +56,4 @@ permissions:
     default: op
   buildffa.rank.ruby:
     description: Unlock the Ruby Guardian kit
-    default: false
-
-  buildffa.rank.owner:
-    description: Permission-based Owner rank prefix
-    default: false
-  buildffa.rank.admin:
-    description: Permission-based Admin rank prefix
-    default: false
-  buildffa.rank.moderator:
-    description: Permission-based Moderator rank prefix
-    default: false
-  buildffa.rank.vip:
-    description: Permission-based VIP rank prefix
     default: false
